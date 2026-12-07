@@ -74,6 +74,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .volg{background:var(--wit);border-radius:36px;box-shadow:0 10px 40px rgba(0,0,0,.06);height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .volg .brand{width:300px;height:300px}
 .volg .h{font-size:58px;font-weight:700;margin-top:50px}
+.kwap{height:1.15em;width:auto;vertical-align:-0.2em;margin-left:6px}
 .volg .t{font-size:36px;color:var(--bruin);margin-top:14px}
 
 /* doel */
@@ -152,9 +153,9 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 const INSTELLING = {
   verversMinuten: 60,
   platforms: {
-    instagram:{naam:"Instagram", handle:"@krachtwereld.nl", kleur:"#E1306C", kop:"Onze online<br>etalage 📸"},
+    instagram:{naam:"Instagram", handle:"@krachtwereld.nl", kleur:"#E1306C", kop:"Elke dag<br>in beeld 📸"},
     tiktok:   {naam:"TikTok",    handle:"@krachtwereld.nl", kleur:"#1d1d1c", kop:"Laat zien<br>wie we zijn 🚀"},
-    facebook: {naam:"Facebook",  handle:"/krachtwereld.nl", kleur:"#0866FF", kop:"Ons publiek<br>uit Dordrecht 🏠"},
+    facebook: {naam:"Facebook",  handle:"/krachtwereld.nl", kleur:"#0866FF", kop:"Onze vaste<br>community 🤝"},
     linkedin: {naam:"LinkedIn",  handle:"krachtwereld.nl",  kleur:"#0B1F3A", kop:"Werkgevers &<br>zakelijk netwerk 💼"}
   }
 };
@@ -246,7 +247,7 @@ function bouw(S){
       <div class="volg in d3">
         <span class="brand">${ICON[k]()}</span>
         <div class="h">${p.handle}</div>
-        <div class="t">Like en deel onze posts 🍏</div>
+        <div class="t">Like en deel onze posts <img class="kwap" src="appel.png" alt=""></div>
       </div></div>`;
   });
 
