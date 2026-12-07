@@ -314,7 +314,8 @@ function show(i){
   s.classList.add("active");
   [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===cur));
   s.querySelectorAll("[data-n]").forEach(el=>countUp(el));
-  setTimeout(()=>segs.forEach(c=>{c.style.transition=""; c.style.strokeDasharray=`${c.dataset.len} ${C}`;}),300);
+  const vul=()=>segs.forEach(c=>{c.style.transition=""; c.style.strokeDasharray=`${c.dataset.len} ${C}`;});
+  if(new URLSearchParams(location.search).has("static")) vul(); else setTimeout(vul,300);
   const dur=(+s.dataset.dur||10)*1000;
   bar.style.transition="none"; bar.style.width=0; void bar.offsetWidth;
   bar.style.transition=`width ${dur}ms linear`; bar.style.width="100%";
