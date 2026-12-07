@@ -284,7 +284,7 @@ function bouw(S){
     const alleGist = gemetenApps.length > 0;
     const gistLabel = gemetenApps.length === Object.keys(P).length ? "sinds gisteren" : "sinds gisteren ("+gemetenApps.map(p=>p.naam).join(" + ")+")";
     const chip = (getal, label, groen) => `<div class="chip${groen?" g":""}"><b>${getal}</b><span>${label}</span></div>`;
-    let chips = chip(fmt(totaal), "volgers nu") + chip(fmt(rest), "nog te gaan")
+    let chips = chip(fmt(totaal), "volgers nu") + chip(fmt(rest), "volgers te gaan")
       + chip(alleGist ? pd(gemetenApps.reduce((s,p)=>s+p.sindsGisteren,0)) : "—", alleGist ? gistLabel : "nieuw: vanaf morgen", true);
     if (rest > 0) {
       chips += chip(fmt(dagenTot), (dagenTot===1 ? "dag tot " : "dagen tot ")+dl.emoji);
