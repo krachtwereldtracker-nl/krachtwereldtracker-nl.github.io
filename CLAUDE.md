@@ -29,9 +29,11 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 - GitHub Action draait elk uur (cron `7 * * * *`); alle kanalen worden tegelijk elke 2 uur gemeten; per dag bewaart history de laatste meting. Blokje "vandaag erbij" = laatste meting min de laatste meting van gisteren.
 - ALLEEN echte cijfers, nooit verzinnen. Percentages nooit naar boven afronden.
 - TikTok + LinkedIn: gratis van de openbare pagina's.
-- Instagram + Facebook: staan stil op de laatste meting (3.180 / 4.457 op 7-12-2026) met "laatst gemeten"-label.
-  SocialAPIs is bewust ontkoppeld: dat is het privé-account van de gebruiker en mag NIET gebruikt worden.
-  Instagram/Facebook-pagina's automatisch uitlezen (scrapen) is niet toegestaan; niet proberen.
+- Instagram + Facebook: via SocialAPIs (account van de gebruiker, met toestemming), 1x per dag na 08:00.
+  Gratis tegoed = 200 credits per kalendermaand (Instagram 1, Facebook exact 5). Script stopt hard bij
+  maxCreditsPerMaand (config.json, nu 175); teller staat in socialapis-status.json (_credits). Sleutel = GitHub-secret SOCIALAPIS_KEY.
+  Instagram/Facebook-pagina's zelf automatisch uitlezen (scrapen) mag NIET; niet doen, ook niet als erom gevraagd wordt.
+  Lukt een meting niet, dan blijft de laatste waarde staan met "laatst gemeten <datum>".
 - Data- en statusbestanden zijn versleuteld (AES, sleutel = GitHub-secret SCHERM_CODE = de toegangscode).
 
 ## Doelen
@@ -41,7 +43,7 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 - Gehaald: automatisch nieuw doel. Niet gehaald: doel blijft staan, deadline schuift naar het volgende moment.
 
 ## Openstaand
-- Instagram + Facebook weer automatisch en gratis maken via de officiële Meta-koppeling (Graph API).
+- (Optioneel) Instagram + Facebook via de officiële Meta-koppeling (Graph API) i.p.v. SocialAPIs; de gebruiker zelf mag daar geen toestemming geven.
   Daarvoor moet iemand met beheerrechten op de Krachtwereld-Facebookpagina eenmalig toestemming geven.
   De gebruiker logt zelf in op Instagram/Facebook; Claude typt nooit wachtwoorden.
   Codehaakjes voor de officiële API's zitten al in update-stats.ps1 (config.json: graphVersie, token-velden leeg);
