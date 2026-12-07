@@ -225,7 +225,7 @@ function bouw(S){
   const maandNu = new Date().toLocaleDateString("nl-NL",{month:"long",year:"numeric"});
   document.getElementById("periode").textContent = maandNu.charAt(0).toUpperCase()+maandNu.slice(1);
   document.getElementById("totaalKop").innerHTML = totaal
-    ? `Samen <span class="hl" data-n="${totaal}"></span> volgers sterk 💪` : "Samen sterk op social 💪";
+    ? `Samen <span class="hl" data-n="${totaal}"></span> volgers sterk 🏋️` : "Samen sterk op social 🏋️";
 
   document.getElementById("cards").innerHTML = Object.entries(P).map(([k,p],i)=>`
     <div class="card in d${i+2}">
@@ -246,7 +246,7 @@ function bouw(S){
       <div class="volg in d3">
         <span class="brand">${ICON[k]()}</span>
         <div class="h">${p.handle}</div>
-        <div class="t">Like en deel onze posts 💚</div>
+        <div class="t">Like en deel onze posts 🍏</div>
       </div></div>`;
   });
 
@@ -286,7 +286,7 @@ function bouw(S){
       svg.appendChild(c); segs.push(c); start += len;
     }
   } else {
-    document.getElementById("doelTitel").innerHTML = "Samen groeien 💪";
+    document.getElementById("doelTitel").innerHTML = "Samen groeien 🏋️";
     document.getElementById("doelPct").textContent = "—";
     document.getElementById("doelTekst").innerHTML = "Het doel wordt gezet zodra alle kanalen gemeten zijn.";
   }
