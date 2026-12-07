@@ -1,0 +1,20 @@
+{
+  "graphVersie": "v25.0",
+  "instagram": { "accessToken": "", "tokenVernieuwd": "" },
+  "facebook":  { "pageId": "", "pageAccessToken": "" },
+  "tiktok":    { "clientKey": "", "clientSecret": "", "accessToken": "", "refreshToken": "" },
+  "linkedin":  { "organizationId": "", "accessToken": "", "versie": "202511" },
+  "socialapis": {
+    "apiKey": "",
+    "instagramGebruikersnaam": "krachtwereld.nl",
+    "facebookLink": "https://www.facebook.com/krachtwereld.nl",
+    "facebookExact": true,
+    "instagramElkeUren": 8,
+    "facebookElkeUren": 48
+  },
+  "openbaar": {
+    "tiktokGebruikersnaam": "krachtwereld.nl",
+    "linkedinBedrijf": "krachtwereld-nl",
+    "elkeUren": 24
+  }
+}
