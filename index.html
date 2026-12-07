@@ -280,7 +280,7 @@ function bouw(S){
     document.getElementById("doelTekst").innerHTML = chips;
     document.getElementById("legend").innerHTML = Object.entries(P).map(([k,p])=>`
       <div class="leg"><i class="kl" style="background:${p.kleur}"></i><span class="brand">${ICON[k]()}</span>
-        <div class="nm"><b>${p.naam}</b><span>${has(p.sindsGisteren)?pd(p.sindsGisteren)+" sinds gisteren":"vanaf morgen"}</span></div>
+        <div class="nm"><b>${p.naam}</b><span>${has(p.sindsGisteren)?pd(p.sindsGisteren):"vanaf morgen"}</span></div>
         <div class="pc">${has(p.volgers)?p1(p.volgers/D.doel*100):"—"}</div></div>`).join("");
     // ring: elk kanaal vult zijn eigen stuk van het doel
     let start = 0;
