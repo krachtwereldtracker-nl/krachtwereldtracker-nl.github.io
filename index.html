@@ -87,6 +87,8 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .ring-txt b{font-size:150px;line-height:1;letter-spacing:-4px}
 .ring-txt span{font-size:32px;font-weight:700}
 .legend{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.pijl{font-style:normal;font-size:.6em;margin-left:.25em;vertical-align:.15em}
+.pijl.op{color:#2e9e3a}.pijl.neer{color:#d23b3b}
 .chips{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap}
 .chip{background:#fff;border-radius:22px;padding:18px 26px;box-shadow:0 6px 24px rgba(59,54,49,.07);min-width:150px}
 .chip b{display:block;font-size:46px;line-height:1;color:var(--zwart)}
@@ -264,7 +266,7 @@ function bouw(S){
       document.getElementById("doelKicker").textContent = `🎉 Doel van ${fmt(D.vorig.doel)} gehaald! Nieuw doel`;
     document.getElementById("doelTitel").innerHTML = `${fmt(D.doel)} volgers`;
     document.getElementById("doelPct").textContent = p1(Math.min(100, totaal/D.doel*100));
-    const pd = v => (v>0?"+":v<0?"−":"")+Math.abs(v).toLocaleString("nl-NL",{maximumFractionDigits:1});
+    const pd = v => Math.abs(v).toLocaleString("nl-NL",{maximumFractionDigits:1}) + (v>0?`<i class="pijl op">▲</i>`:v<0?`<i class="pijl neer">▼</i>`:"");
     const alleDag = Object.values(P).every(p=>has(p.perDag));
     const totDag = alleDag ? Object.values(P).reduce((s,p)=>s+p.perDag,0) : null;
     const alleGist = Object.values(P).every(p=>has(p.sindsGisteren));
