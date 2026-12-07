@@ -98,20 +98,20 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 <div id="stage">
 
   <!-- OVERZICHT -->
-  <section class="slide" data-dur="12">
+  <section class="slide" data-dur="24">
     <div class="kicker in d1">Onze socials in één oogopslag · <span id="periode"></span></div>
     <h2 class="in d2" id="totaalKop"></h2>
     <div class="grid4" id="cards"></div>
   </section>
 
   <!-- PER PLATFORM -->
-  <section class="slide" data-dur="11" data-platform="instagram"></section>
-  <section class="slide" data-dur="11" data-platform="tiktok"></section>
-  <section class="slide" data-dur="11" data-platform="facebook"></section>
-  <section class="slide" data-dur="11" data-platform="linkedin"></section>
+  <section class="slide" data-dur="22" data-platform="instagram"></section>
+  <section class="slide" data-dur="22" data-platform="tiktok"></section>
+  <section class="slide" data-dur="22" data-platform="facebook"></section>
+  <section class="slide" data-dur="22" data-platform="linkedin"></section>
 
   <!-- DOEL -->
-  <section class="slide" data-dur="14">
+  <section class="slide" data-dur="28">
     <div class="split doel">
       <div>
         <div class="kicker in d1" id="doelKicker">Ons volgende doel</div>
@@ -225,7 +225,7 @@ function bouw(S){
   const maandNu = new Date().toLocaleDateString("nl-NL",{month:"long",year:"numeric"});
   document.getElementById("periode").textContent = maandNu.charAt(0).toUpperCase()+maandNu.slice(1);
   document.getElementById("totaalKop").innerHTML = totaal
-    ? `Samen <span class="hl" data-n="${totaal}"></span> volgers sterk 💪` : "Volg ons op alle kanalen 💪";
+    ? `Samen <span class="hl" data-n="${totaal}"></span> volgers sterk 💪` : "Samen sterk op social 💪";
 
   document.getElementById("cards").innerHTML = Object.entries(P).map(([k,p],i)=>`
     <div class="card in d${i+2}">
@@ -246,7 +246,7 @@ function bouw(S){
       <div class="volg in d3">
         <span class="brand">${ICON[k]()}</span>
         <div class="h">${p.handle}</div>
-        <div class="t">Volg, like en deel onze posts 💚</div>
+        <div class="t">Like en deel onze posts 💚</div>
       </div></div>`;
   });
 
