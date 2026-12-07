@@ -250,33 +250,39 @@ function bouw(S){
       </div></div>`;
   });
 
-  /* doel: voortgang vanaf het moment dat het doel gezet is */
+  /* doel: hoeveel van het doel is al gevuld, per kanaal */
   const D = S.doel, svg = document.getElementById("ringSvg");
   if (D && totaal) {
-    const nodig = D.doel - D.startTotaal, erbij = totaal - D.startTotaal, rest = Math.max(0, D.doel - totaal);
-    const voortgang = Math.min(100, erbij/nodig*100);
+    const rest = Math.max(0, D.doel - totaal);
     if (D.vorig && (Date.now()-new Date(D.vorig.gehaaldOp)) < 14*864e5)
       document.getElementById("doelKicker").textContent = `🎉 Doel van ${fmt(D.vorig.doel)} gehaald! Nieuw doel`;
     document.getElementById("doelTitel").innerHTML = `${fmt(D.doel)} volgers`;
-    document.getElementById("doelPct").textContent = p1(voortgang);
-    document.getElementById("doelTekst").innerHTML = erbij > 0
-      ? `Sinds ${datum(D.gezetOp)} al <b>+${fmt(erbij)}</b> nieuwe volgers. Nog <b>${fmt(rest)}</b> te gaan!`
-      : `Doel gezet op ${datum(D.gezetOp)}: <b>${fmt(nodig)}</b> nieuwe volgers erbij. Samen halen we het!`;
-    const groei = Object.fromEntries(Object.entries(P).map(([k,p])=>[k, has(p.volgers)&&D.start&&has(D.start[k]) ? p.volgers - D.start[k] : 0]));
-    document.getElementById("legend").innerHTML = Object.entries(P).map(([k,p])=>{
-      const g = groei[k];
-      return `<div class="leg"><i class="kl" style="background:${p.kleur}"></i><span class="brand">${ICON[k]()}</span>
-        <div class="nm"><b>${p.naam}</b><span>${g>0?"+"+fmt(g):g<0?"−"+fmt(-g):"0"} nieuw</span></div>
-        <div class="pc">${p1(g/nodig*100)}</div></div>`;}).join("");
-    // ring: elk kanaal zijn eigen stuk; nooit meer dan de echte totale voortgang
-    const pos = Object.values(groei).reduce((s,g)=>s+Math.max(0,g),0);
-    const schaal = pos>0 ? Math.min(1, Math.max(0,erbij)/pos) : 0;
+    document.getElementById("doelPct").textContent = p1(Math.min(100, totaal/D.doel*100));
+    const pd = v => (v>0?"+":v<0?"−":"")+Math.abs(v).toLocaleString("nl-NL",{maximumFractionDigits:1});
+    const alleDag = Object.values(P).every(p=>has(p.perDag));
+    const totDag = alleDag ? Object.values(P).reduce((s,p)=>s+p.perDag,0) : null;
+    let tekst = `Nu <b>${fmt(totaal)}</b> volgers, nog <b>${fmt(rest)}</b> te gaan.<br>`;
+    if (totDag === null) tekst += `Nieuwe volgers per dag: <b>vanaf morgen</b> zichtbaar.`;
+    else {
+      tekst += `Gemiddeld <b>${pd(totDag)}</b> nieuwe volgers per dag.`;
+      if (totDag > 0 && rest > 0) {
+        const klaar = new Date(Date.now() + Math.ceil(rest/totDag)*864e5);
+        tekst += ` Op dit tempo halen we het rond <b>${klaar.toLocaleDateString("nl-NL",{day:"numeric",month:"long"})}</b>.`;
+      }
+    }
+    document.getElementById("doelTekst").innerHTML = tekst;
+    document.getElementById("legend").innerHTML = Object.entries(P).map(([k,p])=>`
+      <div class="leg"><i class="kl" style="background:${p.kleur}"></i><span class="brand">${ICON[k]()}</span>
+        <div class="nm"><b>${p.naam}</b><span>${has(p.perDag)?pd(p.perDag)+" per dag":"per dag: vanaf morgen"}</span></div>
+        <div class="pc">${has(p.volgers)?p1(p.volgers/D.doel*100):"—"}</div></div>`).join("");
+    // ring: elk kanaal vult zijn eigen stuk van het doel
     let start = 0;
     for (const [k,p] of Object.entries(P)){
-      const len = Math.max(0,groei[k])*schaal/nodig*C; if (len<=0) continue;
+      if (!has(p.volgers)) continue;
+      const len = Math.min(p.volgers/D.doel*C, C-start); if (len<=0) continue;
       const c = document.createElementNS("http://www.w3.org/2000/svg","circle");
       Object.entries({cx:320,cy:320,r:280,fill:"none","stroke-width":46,stroke:p.kleur,class:"seg"}).forEach(([a,v])=>c.setAttribute(a,v));
-      c.style.strokeDashoffset = -start; c.dataset.len = Math.min(len, C-start);
+      c.style.strokeDashoffset = -start; c.dataset.len = len;
       svg.appendChild(c); segs.push(c); start += len;
     }
   } else {
