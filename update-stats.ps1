@@ -295,7 +295,7 @@ if($bekend.Count -eq $res.Count -and $totaal -gt 0){      # alleen als alle kana
     $vorig = $null
     if($doel){ $vorig = [ordered]@{ doel = [double]$doel.doel; gehaaldOp = $vandaag } }
     $start = [ordered]@{}; foreach($p in $bekend){ $start[$p] = $res[$p].volgers }
-    $doel = [pscustomobject][ordered]@{ doel = [math]::Ceiling(($totaal + 500) / 100) * 100; gezetOp = $vandaag; startTotaal = $totaal; start = $start; vorig = $vorig }
+    $doel = [pscustomobject][ordered]@{ doel = [math]::Round(($totaal + 500) / 100, [MidpointRounding]::AwayFromZero) * 100; gezetOp = $vandaag; startTotaal = $totaal; start = $start; vorig = $vorig }
     Write-Log "Nieuw doel gezet: $($doel.doel) (totaal nu $totaal)"
   }
   Write-State $doel $doelF

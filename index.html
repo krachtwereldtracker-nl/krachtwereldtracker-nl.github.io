@@ -89,8 +89,8 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .legend{margin-top:40px;display:flex;flex-direction:column;gap:16px}
 .pijl{font-style:normal;font-size:.6em;margin-left:.25em;vertical-align:.15em}
 .pijl.op{color:#2e9e3a}.pijl.neer{color:#d23b3b}
-.chips{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap}
-.chip{background:#fff;border-radius:22px;padding:18px 26px;box-shadow:0 6px 24px rgba(59,54,49,.07);min-width:150px}
+.chips{display:flex;gap:16px;margin-top:34px;flex-wrap:nowrap}
+.chip{background:#fff;border-radius:22px;padding:18px 24px;box-shadow:0 6px 24px rgba(59,54,49,.07);white-space:nowrap}
 .chip b{display:block;font-size:46px;line-height:1;color:var(--zwart)}
 .chip span{display:block;font-size:24px;color:var(--bruin);margin-top:8px}
 .chip b.n,.leg .nm b.n{display:inline;font-size:inherit;color:var(--zwart)}
@@ -262,6 +262,13 @@ function bouw(S){
   const D = S.doel, svg = document.getElementById("ringSvg");
   if (D && totaal) {
     const rest = Math.max(0, D.doel - totaal);
+    // deadline = eerstvolgende seizoen/nieuwjaar; niet gehaald? dan schuift hij door naar de volgende
+    const nu = new Date(); nu.setHours(0,0,0,0);
+    const momenten = y => [[y,0,1,"nieuwjaar","🎆"],[y,2,20,"de lente","🌷"],[y,5,21,"de zomer","☀️"],[y,8,23,"de herfst","🍂"],[y,11,21,"de winter","❄️"]]
+      .map(([j,m,d,n,e])=>({datum:new Date(j,m,d),naam:n,emoji:e}));
+    const dl = [...momenten(nu.getFullYear()),...momenten(nu.getFullYear()+1)].find(x=>x.datum>nu);
+    document.getElementById("doelKicker").textContent = `Doel vóór ${dl.naam} ${dl.emoji}`;
+    const dagenTot = Math.round((dl.datum-nu)/864e5);
     if (D.vorig && (Date.now()-new Date(D.vorig.gehaaldOp)) < 14*864e5)
       document.getElementById("doelKicker").textContent = `🎉 Doel van ${fmt(D.vorig.doel)} gehaald! Nieuw doel`;
     document.getElementById("doelTitel").innerHTML = `${fmt(D.doel)} volgers`;
@@ -273,9 +280,8 @@ function bouw(S){
     const chip = (getal, label, groen) => `<div class="chip${groen?" g":""}"><b>${getal}</b><span>${label}</span></div>`;
     let chips = chip(fmt(totaal), "volgers nu") + chip(fmt(rest), "nog te gaan")
       + chip(alleGist ? pd(Object.values(P).reduce((s,p)=>s+p.sindsGisteren,0)) : "—", alleGist ? "sinds gisteren" : "nieuw: vanaf morgen", true);
-    if (totDag > 0 && rest > 0) {
-      const klaar = new Date(Date.now() + Math.ceil(rest/totDag)*864e5);
-      chips += chip(klaar.toLocaleDateString("nl-NL",{day:"numeric",month:"short"}), "doel verwacht");
+    if (rest > 0) {
+      chips += chip(fmt(dagenTot), (dagenTot===1 ? "dag tot " : "dagen tot ")+dl.emoji);
     }
     document.getElementById("doelTekst").innerHTML = chips;
     document.getElementById("legend").innerHTML = Object.entries(P).map(([k,p])=>`
