@@ -71,6 +71,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .kicker .brand{width:76px;height:76px}
 .mega{font-size:260px;font-weight:700;line-height:.9;letter-spacing:-6px;margin-top:40px}
 .sub{font-size:44px;color:var(--bruin);margin-top:16px}
+.sub .oud{font-size:30px;opacity:.75}
 .volg{background:var(--wit);border-radius:36px;box-shadow:0 10px 40px rgba(0,0,0,.06);height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .volg .brand{width:300px;height:300px}
 .volg .h{font-size:58px;font-weight:700;margin-top:50px}
@@ -242,6 +243,7 @@ function bouw(S){
       <div class="num">${N(p.volgers)}</div><div class="lbl">volgers</div>
     </div>`).join("");
 
+  const oud = p => p.gemetenOp && (Date.now()-new Date(p.gemetenOp+"T00:00"))/864e5 >= 2;   // meting ouder dan gisteren
   document.querySelectorAll("[data-platform]").forEach(s=>{
     const k=s.dataset.platform, p=P[k];
     s.innerHTML=`<div class="split">
@@ -249,7 +251,7 @@ function bouw(S){
         <div class="kicker in d1"><span class="brand">${ICON[k]()}</span>${p.naam}</div>
         <h2 class="in d2">${p.kop}</h2>
         <div class="mega in d3">${N(p.volgers)}</div>
-        <div class="sub in d3">volgers op ${p.naam}</div>
+        <div class="sub in d3">volgers op ${p.naam}${oud(p)?` <span class="oud">· laatst gemeten ${datum(p.gemetenOp)}</span>`:""}</div>
       </div>
       <div class="volg in d3">
         <span class="brand">${ICON[k]()}</span>

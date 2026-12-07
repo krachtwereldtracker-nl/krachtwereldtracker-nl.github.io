@@ -10,7 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TZ: Europe/Amsterdam
-      SOCIALAPIS_KEY: ${{ secrets.SOCIALAPIS_KEY }}
       SCHERM_CODE: ${{ secrets.SCHERM_CODE }}
     steps:
       - uses: actions/checkout@v5

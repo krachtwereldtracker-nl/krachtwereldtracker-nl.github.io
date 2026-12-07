@@ -170,7 +170,7 @@ function Find-Followers($o, $depth){
   return $null
 }
 $sa = $cfg.socialapis
-if($sa -and $sa.apiKey){
+if($sa){   # zonder sleutel: geen nieuwe metingen, wel de laatst bekende waarde tonen
   $stateF = Join-Path $dir 'socialapis-status.json'
   $state = @{}
   $tmp = Read-State $stateF; if($tmp){ $tmp.PSObject.Properties | ForEach-Object { $state[$_.Name] = $_.Value } }
@@ -183,7 +183,7 @@ if($sa -and $sa.apiKey){
     if(-not $x.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $state[$p]
     $due = (-not $st) -or (([datetime]$st.t).Date -lt $now.Date)   # alle kanalen 1x per dag, in de eerste run na middernacht
-    if($due){
+    if($due -and $sa.apiKey){
       try{
         $r = Invoke-RestMethod $x.url -Headers @{ 'x-api-token' = $sa.apiKey } -TimeoutSec 90
         $v = Find-Followers $r 0
@@ -198,6 +198,7 @@ if($sa -and $sa.apiKey){
       $res[$p].gekoppeld = $true
       $res[$p].volgers   = [double]$state[$p].v
       $res[$p].bron      = 'socialapis'
+      $res[$p].gemetenOp = ([datetime]$state[$p].t).ToString('yyyy-MM-dd')
     }
   }
   Write-State $state $stateF
@@ -232,6 +233,7 @@ if($ob){
       $res[$p].gekoppeld = $true
       $res[$p].volgers   = [double]$obState[$p].v
       $res[$p].bron      = 'openbaar'
+      $res[$p].gemetenOp = ([datetime]$obState[$p].t).ToString('yyyy-MM-dd')
     }
   }
   Write-State $obState $obF
@@ -248,7 +250,8 @@ $mnd = 'jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'
 
 foreach($p in @($res.Keys)){
   $rows = @(); if($hist.ContainsKey($p)){ $rows = @($hist[$p] | Where-Object { $_.d -ne $vandaag }) }
-  if($null -ne $res[$p].volgers){ $rows += [pscustomobject]@{ d=$vandaag; v=$res[$p].volgers } }
+  # alleen een rij voor vandaag als er vandaag echt gemeten is (anders lijkt een oude waarde op "0 erbij")
+  if($null -ne $res[$p].volgers -and (-not $res[$p].gemetenOp -or $res[$p].gemetenOp -eq $vandaag)){ $rows += [pscustomobject]@{ d=$vandaag; v=$res[$p].volgers } }
   $rows = @($rows | Sort-Object d); $hist[$p] = $rows
 
   # groei t.o.v. ~30 dagen geleden (alleen als we echt zo lang meten)
