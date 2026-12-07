@@ -10,7 +10,8 @@
     "facebookLink": "https://www.facebook.com/krachtwereld.nl",
     "facebookExact": true,
     "instagramElkeUren": 24,
-    "facebookElkeUren": 24
+    "facebookElkeUren": 24,
+    "maxCreditsPerMaand": 175
   },
   "openbaar": {
     "tiktokGebruikersnaam": "krachtwereld.nl",

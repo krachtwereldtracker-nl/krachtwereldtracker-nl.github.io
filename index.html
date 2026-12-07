@@ -243,7 +243,7 @@ function bouw(S){
       <div class="num">${N(p.volgers)}</div><div class="lbl">volgers</div>
     </div>`).join("");
 
-  const oud = p => p.gemetenOp && p.gemetenOp < new Date().toLocaleDateString("sv-SE") && new Date().getHours() >= 1;   // vandaag nog niet gemeten
+  const oud = p => { if(!p.gemetenOp) return false; const n=new Date(), vd=n.toLocaleDateString("sv-SE"), gd=new Date(n-864e5).toLocaleDateString("sv-SE"); return p.gemetenOp < gd || (p.gemetenOp < vd && n.getHours() >= 10); };   // meting van vandaag ontbreekt (na 10:00)
   document.querySelectorAll("[data-platform]").forEach(s=>{
     const k=s.dataset.platform, p=P[k];
     s.innerHTML=`<div class="split">

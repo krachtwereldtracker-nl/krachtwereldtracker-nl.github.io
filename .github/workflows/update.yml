@@ -11,6 +11,7 @@ jobs:
     env:
       TZ: Europe/Amsterdam
       SCHERM_CODE: ${{ secrets.SCHERM_CODE }}
+      SOCIALAPIS_KEY: ${{ secrets.SOCIALAPIS_KEY }}
     steps:
       - uses: actions/checkout@v5
       - name: Cijfers ophalen

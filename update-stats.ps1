@@ -182,8 +182,14 @@ if($sa){   # zonder sleutel: geen nieuwe metingen, wel de laatst bekende waarde 
     $p = $x.p
     if(-not $x.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $state[$p]
-    $due = (-not $st) -or (($now - [datetime]$st.t).TotalMinutes -ge 110)   # alle kanalen tegelijk, elke 2 uur
+    # Instagram + Facebook via SocialAPIs: 1x per dag na 08:00 (gratis tegoed = 200 credits per kalendermaand)
+    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and $now.Hour -ge 8)
+    $kosten = if($p -eq 'facebook' -and $sa.facebookExact){ 5 } else { 1 }
+    $maand = $now.ToString('yyyy-MM'); if(-not $state['_credits'] -or $state['_credits'].maand -ne $maand){ $state['_credits'] = [pscustomobject]@{ maand=$maand; verbruikt=0 } }
+    $max = if($sa.maxCreditsPerMaand){ [int]$sa.maxCreditsPerMaand } else { 190 }
+    if($due -and $sa.apiKey -and ($state['_credits'].verbruikt + $kosten) -gt $max){ Write-Log "SocialAPIs $($p): maandlimiet van $max credits bereikt, overgeslagen"; $due = $false }
     if($due -and $sa.apiKey){
+      $state['_credits'].verbruikt += $kosten
       try{
         $r = Invoke-RestMethod $x.url -Headers @{ 'x-api-token' = $sa.apiKey } -TimeoutSec 90
         $v = Find-Followers $r 0
