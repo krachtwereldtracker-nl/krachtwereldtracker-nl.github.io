@@ -243,7 +243,7 @@ function bouw(S){
       <div class="num">${N(p.volgers)}</div><div class="lbl">volgers</div>
     </div>`).join("");
 
-  const oud = p => p.gemetenOp && (Date.now()-new Date(p.gemetenOp+"T00:00"))/864e5 >= 2;   // meting ouder dan gisteren
+  const oud = p => p.gemetenOp && (Date.now()-new Date(p.gemetenOp+"T08:00"))/36e5 > 25;   // ochtendmeting van vandaag ontbreekt
   document.querySelectorAll("[data-platform]").forEach(s=>{
     const k=s.dataset.platform, p=P[k];
     s.innerHTML=`<div class="split">
