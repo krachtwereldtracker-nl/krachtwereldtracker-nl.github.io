@@ -268,6 +268,11 @@ foreach($p in @($res.Keys)){
   if($bars.Count -ge 2 -and $bars[0].v -gt 0){ $res[$p].groei6m = [math]::Round(($bars[-1].v - $bars[0].v) / $bars[0].v * 100, 1) }
   $res[$p].meetSinds = if($rows.Count){ $rows[0].d } else { $null }
 
+  # nieuwe volgers sinds de meting van gisteren
+  $res[$p].sindsGisteren = $null
+  $gist = @($rows | Where-Object { $_.d -lt $vandaag }) | Select-Object -Last 1
+  if($gist -and $null -ne $res[$p].volgers){ $res[$p].sindsGisteren = $res[$p].volgers - $gist.v }
+
   # nieuwe volgers per dag: gemiddelde over de laatste 7 dagen (of korter als we korter meten)
   $res[$p].perDag = $null
   $ref = @($rows | Where-Object { [datetime]$_.d -ge $now.Date.AddDays(-7) }) | Select-Object -First 1
