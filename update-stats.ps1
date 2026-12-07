@@ -226,7 +226,7 @@ if($ob){
     $p = $j.p
     if(-not $j.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $obState[$p]
-    $due = (-not $st) -or (($now - [datetime]$st.t).TotalMinutes -ge 110)   # alle kanalen tegelijk, elke 2 uur
+    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and $now.Hour -ge 8)   # alle kanalen tegelijk, 1x per dag na 08:00
     if($due){
       try{
         $html = (Invoke-WebRequest -UseBasicParsing $j.url -Headers $hdr -TimeoutSec 45).Content
