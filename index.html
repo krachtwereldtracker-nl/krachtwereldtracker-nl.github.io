@@ -210,15 +210,16 @@ async function ontsleutel(enc, code){
 async function haalData(){
   if (window.KW_STATS) return window.KW_STATS;                  // onversleuteld (lokaal testen)
   if (!window.KW_ENC) return {platforms:{}};
-  const bewaard = localStorage.getItem("kw-code");
-  if (bewaard) { try { return await ontsleutel(window.KW_ENC, bewaard); } catch(e) { localStorage.removeItem("kw-code"); } }
+  localStorage.removeItem("kw-code");   // oude, blijvend onthouden code wissen
+  const bewaard = sessionStorage.getItem("kw-code");   // alleen binnen dit tabblad (voor het automatisch verversen)
+  if (bewaard) { try { return await ontsleutel(window.KW_ENC, bewaard); } catch(e) { sessionStorage.removeItem("kw-code"); } }
   const slot = document.getElementById("slot"), inp = document.getElementById("codeIn"), fout = document.getElementById("codeFout");
   slot.classList.remove("weg"); inp.focus();
   return new Promise(klaar => {
     slot.addEventListener("submit", async e => {
       e.preventDefault(); fout.textContent = "";
       try { const d = await ontsleutel(window.KW_ENC, inp.value.trim());
-            localStorage.setItem("kw-code", inp.value.trim()); slot.classList.add("weg"); klaar(d); }
+            sessionStorage.setItem("kw-code", inp.value.trim()); slot.classList.add("weg"); klaar(d); }
       catch(err) { fout.textContent = "Onjuiste code, probeer het opnieuw."; inp.select(); }
     });
   });
@@ -358,7 +359,7 @@ if(Q.has("static")){   // testmodus: alles direct in eindstand
   document.head.appendChild(st);
   window.countUp=el=>el.textContent=fmt(+el.dataset.n);
 }
-if(Q.get("code")) localStorage.setItem("kw-code", Q.get("code"));   // link met ?code=... onthoudt de code
+// code moet altijd zelf ingevuld worden (geen ?code= in de link)
 
 haalData().then(S=>{
   bouw(S);

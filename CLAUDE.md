@@ -9,7 +9,7 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 (sport- en paramedisch centrum, Dordrecht). Doel: het team motiveren om het marketingteam te steunen.
 
 - Live: https://krachtwereldtracker-nl.github.io  (opent met een toegangscode; de gebruiker kent de code)
-- `?code=XXXX` in de link onthoudt de code in de browser. Toets F = volledig scherm.
+- De code moet bij elk openen ingevuld worden (wens gebruiker); alleen binnen hetzelfde tabblad onthouden (sessionStorage) zodat het uurlijks verversen werkt. Geen ?code= meer. Toets F = volledig scherm.
 - Deze map = de git-repo `krachtwereldtracker-nl/krachtwereldtracker-nl.github.io` (GitHub Pages, gratis organisatie).
 - Commits staan op naam van `github-actions[bot]`: de persoonlijke naam van de gebruiker mag NERGENS zichtbaar zijn.
 - Alles moet gratis blijven.
