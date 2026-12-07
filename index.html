@@ -280,17 +280,19 @@ function bouw(S){
     const pd = v => `<b class="n">${Math.abs(v).toLocaleString("nl-NL",{maximumFractionDigits:1})}</b>` + (v>0?`<i class="pijl op">▲</i>`:v<0?`<i class="pijl neer">▼</i>`:"");
     const alleDag = Object.values(P).every(p=>has(p.perDag));
     const totDag = alleDag ? Object.values(P).reduce((s,p)=>s+p.perDag,0) : null;
-    const alleGist = Object.values(P).every(p=>has(p.sindsGisteren));
+    const gemetenApps = Object.values(P).filter(p=>has(p.sindsGisteren));
+    const alleGist = gemetenApps.length > 0;
+    const gistLabel = gemetenApps.length === Object.keys(P).length ? "sinds gisteren" : "sinds gisteren ("+gemetenApps.map(p=>p.naam).join(" + ")+")";
     const chip = (getal, label, groen) => `<div class="chip${groen?" g":""}"><b>${getal}</b><span>${label}</span></div>`;
     let chips = chip(fmt(totaal), "volgers nu") + chip(fmt(rest), "nog te gaan")
-      + chip(alleGist ? pd(Object.values(P).reduce((s,p)=>s+p.sindsGisteren,0)) : "—", alleGist ? "sinds gisteren" : "nieuw: vanaf morgen", true);
+      + chip(alleGist ? pd(gemetenApps.reduce((s,p)=>s+p.sindsGisteren,0)) : "—", alleGist ? gistLabel : "nieuw: vanaf morgen", true);
     if (rest > 0) {
       chips += chip(fmt(dagenTot), (dagenTot===1 ? "dag tot " : "dagen tot ")+dl.emoji);
     }
     document.getElementById("doelTekst").innerHTML = chips;
     document.getElementById("legend").innerHTML = Object.entries(P).map(([k,p])=>`
       <div class="leg"><i class="kl" style="background:${p.kleur}"></i><span class="brand">${ICON[k]()}</span>
-        <div class="nm"><b>${p.naam}</b><span>${has(p.sindsGisteren)?pd(p.sindsGisteren):"vanaf morgen"}</span></div>
+        <div class="nm"><b>${p.naam}</b><span>${has(p.sindsGisteren)?pd(p.sindsGisteren):(oud(p)?"laatst gemeten "+datum(p.gemetenOp):"vanaf morgen")}</span></div>
         <div class="pc">${has(p.volgers)?p1(p.volgers/D.doel*100):"—"}</div></div>`).join("");
     // ring: elk kanaal vult zijn eigen stuk van het doel
     let start = 0;

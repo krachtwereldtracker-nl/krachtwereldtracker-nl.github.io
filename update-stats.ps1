@@ -274,7 +274,8 @@ foreach($p in @($res.Keys)){
   # nieuwe volgers sinds de meting van gisteren
   $res[$p].sindsGisteren = $null
   $gist = @($rows | Where-Object { $_.d -lt $vandaag }) | Select-Object -Last 1
-  if($gist -and $null -ne $res[$p].volgers){ $res[$p].sindsGisteren = $res[$p].volgers - $gist.v }
+  $vers = (-not $res[$p].gemetenOp) -or $res[$p].gemetenOp -eq $vandaag     # alleen als er vandaag echt gemeten is
+  if($vers -and $gist -and $null -ne $res[$p].volgers){ $res[$p].sindsGisteren = $res[$p].volgers - $gist.v }
 
   # nieuwe volgers per dag: gemiddelde over de laatste 7 dagen (of korter als we korter meten)
   $res[$p].perDag = $null
