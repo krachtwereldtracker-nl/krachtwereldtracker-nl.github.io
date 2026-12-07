@@ -19,14 +19,14 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 2-5. Per kanaal: kop, groot volgersaantal, kaart met logo + handle + "Like en deel onze posts" + Krachtwereld-appeltje (appel.png).
    Koppen: Instagram "Elke dag in beeld 📸", TikTok "Laat zien wie we zijn 🚀", Facebook "Onze vaste community 🤝",
    LinkedIn "Werkgevers & zakelijk netwerk 💼". Geen "volg ons" (personeel volgt al).
-6. Doel: "Doel vóór nieuwjaar/de zomer", doelgetal, blokjes (volgers nu, nog te gaan, sinds gisteren, dagen tot),
+6. Doel: "Doel vóór nieuwjaar/de zomer", doelgetal, blokjes (volgers nu, volgers te gaan, vandaag erbij, dagen tot),
    per app nieuwe volgers als dik zwart getal + groen ▲ / rood ▼, ring = totaal/doel per kanaal gekleurd,
    begint bovenaan en loopt tegen de klok in; leeg deel = dunne lichte lijn (geen stippels).
 - Stijl: Calibri, crème achtergrond op elke dia, echte Krachtwereld-logo's (logo.png), officiële gekleurde app-logo's,
   LinkedIn donkerblauw #0B1F3A. Dia's duren 22-28 s. Rechtsonder "Bijgewerkt: <moment van laatste meting>".
 
 ## Cijfers (update-stats.ps1 + .github/workflows/update.yml)
-- GitHub Action draait elk uur (cron `7 * * * *`); elk kanaal wordt 1x per dag gemeten, alle tegelijk, in de eerste run na 08:00.
+- GitHub Action draait elk uur (cron `7 * * * *`); alle kanalen worden tegelijk elke 2 uur gemeten; per dag bewaart history de laatste meting. Blokje "vandaag erbij" = laatste meting min de laatste meting van gisteren.
 - ALLEEN echte cijfers, nooit verzinnen. Percentages nooit naar boven afronden.
 - TikTok + LinkedIn: gratis van de openbare pagina's.
 - Instagram + Facebook: staan stil op de laatste meting (3.180 / 4.457 op 7-12-2026) met "laatst gemeten"-label.

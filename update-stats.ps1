@@ -182,7 +182,7 @@ if($sa){   # zonder sleutel: geen nieuwe metingen, wel de laatst bekende waarde 
     $p = $x.p
     if(-not $x.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $state[$p]
-    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and $now.Hour -ge 8)   # alle kanalen 1x per dag, in de eerste run na 08:00
+    $due = (-not $st) -or (($now - [datetime]$st.t).TotalMinutes -ge 110)   # alle kanalen tegelijk, elke 2 uur
     if($due -and $sa.apiKey){
       try{
         $r = Invoke-RestMethod $x.url -Headers @{ 'x-api-token' = $sa.apiKey } -TimeoutSec 90
@@ -220,7 +220,7 @@ if($ob){
     $p = $j.p
     if(-not $j.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $obState[$p]
-    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and $now.Hour -ge 8)   # alle kanalen 1x per dag, in de eerste run na 08:00
+    $due = (-not $st) -or (($now - [datetime]$st.t).TotalMinutes -ge 110)   # alle kanalen tegelijk, elke 2 uur
     if($due){
       try{
         $html = (Invoke-WebRequest -UseBasicParsing $j.url -Headers $hdr -TimeoutSec 45).Content
@@ -277,7 +277,8 @@ foreach($p in @($res.Keys)){
   $laatsteD = if($res[$p].gemetenOp){ $res[$p].gemetenOp } else { $vandaag }
   $cur  = @($rows | Where-Object { $_.d -eq $laatsteD }) | Select-Object -First 1
   $gist = @($rows | Where-Object { $_.d -lt $laatsteD }) | Select-Object -Last 1
-  if($cur -and $gist -and ([datetime]$laatsteD) -ge $now.Date.AddDays(-1)){ $res[$p].sindsGisteren = $cur.v - $gist.v }
+  # dagrij = laatste meting van die dag, dus dit = erbij vandaag t.o.v. de laatste meting van gisteren
+  if($cur -and $gist -and $laatsteD -eq $vandaag){ $res[$p].sindsGisteren = $cur.v - $gist.v }
   # nieuwe volgers per dag: gemiddelde over de laatste 7 dagen (of korter als we korter meten)
   $res[$p].perDag = $null
   $ref = @($rows | Where-Object { [datetime]$_.d -ge $now.Date.AddDays(-7) }) | Select-Object -First 1
