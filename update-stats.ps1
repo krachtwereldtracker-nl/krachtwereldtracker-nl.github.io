@@ -182,7 +182,7 @@ if($sa){   # zonder sleutel: geen nieuwe metingen, wel de laatst bekende waarde 
     $p = $x.p
     if(-not $x.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $state[$p]
-    $due = (-not $st) -or (([datetime]$st.t).Date -lt $now.Date)   # alle kanalen 1x per dag, in de eerste run na middernacht
+    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and $now.Hour -ge 8)   # alle kanalen 1x per dag, in de eerste run na 08:00
     if($due -and $sa.apiKey){
       try{
         $r = Invoke-RestMethod $x.url -Headers @{ 'x-api-token' = $sa.apiKey } -TimeoutSec 90
@@ -220,7 +220,7 @@ if($ob){
     $p = $j.p
     if(-not $j.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $obState[$p]
-    $due = (-not $st) -or (([datetime]$st.t).Date -lt $now.Date)   # alle kanalen 1x per dag, in de eerste run na middernacht
+    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and $now.Hour -ge 8)   # alle kanalen 1x per dag, in de eerste run na 08:00
     if($due){
       try{
         $html = (Invoke-WebRequest -UseBasicParsing $j.url -Headers $hdr -TimeoutSec 45).Content
@@ -273,10 +273,11 @@ foreach($p in @($res.Keys)){
 
   # nieuwe volgers sinds de meting van gisteren
   $res[$p].sindsGisteren = $null
-  $gist = @($rows | Where-Object { $_.d -lt $vandaag }) | Select-Object -Last 1
-  $vers = (-not $res[$p].gemetenOp) -or $res[$p].gemetenOp -eq $vandaag     # alleen als er vandaag echt gemeten is
-  if($vers -and $gist -and $null -ne $res[$p].volgers){ $res[$p].sindsGisteren = $res[$p].volgers - $gist.v }
-
+  # = verschil tussen de laatste meting en de meting van de dag daarvoor (als de laatste van vandaag of gisteren is)
+  $laatsteD = if($res[$p].gemetenOp){ $res[$p].gemetenOp } else { $vandaag }
+  $cur  = @($rows | Where-Object { $_.d -eq $laatsteD }) | Select-Object -First 1
+  $gist = @($rows | Where-Object { $_.d -lt $laatsteD }) | Select-Object -Last 1
+  if($cur -and $gist -and ([datetime]$laatsteD) -ge $now.Date.AddDays(-1)){ $res[$p].sindsGisteren = $cur.v - $gist.v }
   # nieuwe volgers per dag: gemiddelde over de laatste 7 dagen (of korter als we korter meten)
   $res[$p].perDag = $null
   $ref = @($rows | Where-Object { [datetime]$_.d -ge $now.Date.AddDays(-7) }) | Select-Object -First 1
