@@ -87,6 +87,11 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .ring-txt b{font-size:150px;line-height:1;letter-spacing:-4px}
 .ring-txt span{font-size:32px;font-weight:700}
 .legend{margin-top:40px;display:flex;flex-direction:column;gap:16px}
+.chips{display:flex;gap:18px;margin-top:34px;flex-wrap:wrap}
+.chip{background:#fff;border-radius:22px;padding:18px 26px;box-shadow:0 6px 24px rgba(59,54,49,.07);min-width:150px}
+.chip b{display:block;font-size:46px;line-height:1;color:var(--zwart)}
+.chip span{display:block;font-size:24px;color:var(--bruin);margin-top:8px}
+.chip.g b{color:var(--groen-donker)}
 .leg{display:grid;grid-template-columns:22px 56px 1fr auto;align-items:center;gap:20px;font-size:34px}
 .leg .kl{width:22px;height:22px;border-radius:6px}
 .leg .brand{width:56px;height:56px}
@@ -117,7 +122,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
       <div>
         <div class="kicker in d1" id="doelKicker">Ons volgende doel</div>
         <h2 class="in d2" id="doelTitel"></h2>
-        <p class="lead in d3" id="doelTekst"></p>
+        <div class="chips in d3" id="doelTekst"></div>
         <div class="legend in d4" id="legend"></div>
       </div>
       <div class="ring-wrap in d2">
@@ -262,16 +267,15 @@ function bouw(S){
     const pd = v => (v>0?"+":v<0?"−":"")+Math.abs(v).toLocaleString("nl-NL",{maximumFractionDigits:1});
     const alleDag = Object.values(P).every(p=>has(p.perDag));
     const totDag = alleDag ? Object.values(P).reduce((s,p)=>s+p.perDag,0) : null;
-    let tekst = `Nu <b>${fmt(totaal)}</b> volgers, nog <b>${fmt(rest)}</b> te gaan.<br>`;
     const alleGist = Object.values(P).every(p=>has(p.sindsGisteren));
-    tekst += alleGist
-      ? `Nieuwe volgers sinds gisteren: <b>${pd(Object.values(P).reduce((s,p)=>s+p.sindsGisteren,0))}</b>.`
-      : `Nieuwe volgers sinds gisteren: <b>vanaf morgen</b> zichtbaar.`;
+    const chip = (getal, label, groen) => `<div class="chip${groen?" g":""}"><b>${getal}</b><span>${label}</span></div>`;
+    let chips = chip(fmt(totaal), "volgers nu") + chip(fmt(rest), "nog te gaan")
+      + chip(alleGist ? pd(Object.values(P).reduce((s,p)=>s+p.sindsGisteren,0)) : "—", alleGist ? "sinds gisteren" : "nieuw: vanaf morgen", true);
     if (totDag > 0 && rest > 0) {
       const klaar = new Date(Date.now() + Math.ceil(rest/totDag)*864e5);
-      tekst += ` Op dit tempo halen we het rond <b>${klaar.toLocaleDateString("nl-NL",{day:"numeric",month:"long"})}</b>.`;
+      chips += chip(klaar.toLocaleDateString("nl-NL",{day:"numeric",month:"short"}), "doel verwacht");
     }
-    document.getElementById("doelTekst").innerHTML = tekst;
+    document.getElementById("doelTekst").innerHTML = chips;
     document.getElementById("legend").innerHTML = Object.entries(P).map(([k,p])=>`
       <div class="leg"><i class="kl" style="background:${p.kleur}"></i><span class="brand">${ICON[k]()}</span>
         <div class="nm"><b>${p.naam}</b><span>${has(p.sindsGisteren)?pd(p.sindsGisteren)+" sinds gisteren":"vanaf morgen"}</span></div>
