@@ -284,24 +284,48 @@ foreach($p in @($res.Keys)){
 Write-State $hist $histF
 
 # ---------------- AUTOMATISCH DOEL ----------------
-# Doel = huidig totaal + ongeveer 500, naar boven afgerond op een rond honderdtal.
-# Zodra het doel gehaald is, wordt er vanzelf een nieuw doel gezet.
+# Deadline = eerstvolgende nieuwjaar (1 jan) of zomer (21 jun), minstens 3 weken weg.
+# Grootte = wat realistisch is in die tijd: groeitempo x aantal dagen (min 100, max 600),
+# naar boven afgerond op een rond honderdtal. Basistempo: ~500 per half jaar; zodra we
+# 30+ dagen meten gebruiken we het echte tempo (met 25% extra als uitdaging).
+# Gehaald? Dan wordt er vanzelf een nieuw doel gezet. Niet gehaald? Dan blijft het staan.
+function Get-Deadline([datetime]$vanaf){
+  $kand = foreach($j in $vanaf.Year, ($vanaf.Year+1)){ (Get-Date -Year $j -Month 1 -Day 1).Date; (Get-Date -Year $j -Month 6 -Day 21).Date; (Get-Date -Year ($j+1) -Month 1 -Day 1).Date }
+  $kand | Sort-Object -Unique | Where-Object { ($_ - $vanaf.Date).TotalDays -ge 21 } | Select-Object -First 1
+}
+function Get-Tempo(){
+  $basis = 500 / 182.0
+  $datums = @{}; foreach($p in $res.Keys){ foreach($r in @($hist[$p])){ if($r){ if(-not $datums.ContainsKey($r.d)){ $datums[$r.d]=@{} }; $datums[$r.d][$p]=[double]$r.v } } }
+  $vol = @($datums.Keys | Where-Object { $datums[$_].Count -eq $res.Count } | Sort-Object)
+  if($vol.Count -lt 2){ return $basis }
+  $eerste=$vol[0]; $laatste=$vol[-1]; $dagen=([datetime]$laatste - [datetime]$eerste).TotalDays
+  if($dagen -lt 30){ return $basis }
+  $som = { param($d) ($datums[$d].Values | Measure-Object -Sum).Sum }
+  $echt = ((& $som $laatste) - (& $som $eerste)) / $dagen
+  return [math]::Max(0.5, $echt * 1.25)
+}
 $doelF = Join-Path $dir 'doel.json'
 $doel  = Read-State $doelF
 $bekend = @($res.Keys | Where-Object { $null -ne $res[$_].volgers })
 $totaal = 0; foreach($p in $bekend){ $totaal += $res[$p].volgers }
 if($bekend.Count -eq $res.Count -and $totaal -gt 0){      # alleen als alle kanalen een echte meting hebben
-  if(-not $doel -or $totaal -ge [double]$doel.doel){
+  $oudModel = $doel -and -not $doel.deadline              # doel uit de oude 'altijd +500'-regel: eenmalig opnieuw zetten
+  if(-not $doel -or $oudModel -or $totaal -ge [double]$doel.doel){
     $vorig = $null
-    if($doel){ $vorig = [ordered]@{ doel = [double]$doel.doel; gehaaldOp = $vandaag } }
+    if($doel -and -not $oudModel){ $vorig = [ordered]@{ doel = [double]$doel.doel; gehaaldOp = $vandaag } }
     $start = [ordered]@{}; foreach($p in $bekend){ $start[$p] = $res[$p].volgers }
-    $doel = [pscustomobject][ordered]@{ doel = [math]::Round(($totaal + 500) / 100, [MidpointRounding]::AwayFromZero) * 100; gezetOp = $vandaag; startTotaal = $totaal; start = $start; vorig = $vorig }
-    Write-Log "Nieuw doel gezet: $($doel.doel) (totaal nu $totaal)"
-  }
-  Write-State $doel $doelF
+    $dl = Get-Deadline $now; $dagen = ($dl - $now.Date).TotalDays; $tempo = Get-Tempo
+    $erbij = [math]::Min(600, [math]::Max(100, $tempo * $dagen))
+    $doelGetal = [math]::Ceiling(($totaal + $erbij) / 100) * 100
+    $doel = [pscustomobject][ordered]@{ doel = $doelGetal; deadline = $dl.ToString('yyyy-MM-dd'); gezetOp = $vandaag; startTotaal = $totaal; start = $start; vorig = $vorig }
+    Write-Log ("Nieuw doel gezet: {0} voor {1} (totaal nu {2}, tempo {3:N1}/dag, {4} dagen)" -f $doelGetal, $doel.deadline, $totaal, $tempo, $dagen)
+  }  Write-State $doel $doelF
 }
 
-$out = [ordered]@{ bijgewerkt = $now.ToString('o'); platforms = $res; doel = $doel }
+# "Bijgewerkt" = moment van de laatste echte meting (niet van elke uurlijkse controle)
+$meetTijden = @(); foreach($st in @($state, $obState)){ if($st){ foreach($k in @($st.Keys)){ if($st[$k] -and $st[$k].t){ $meetTijden += [datetime]$st[$k].t } } } }
+$gemeten = if($meetTijden.Count){ ($meetTijden | Sort-Object | Select-Object -Last 1) } else { $now }
+$out = [ordered]@{ bijgewerkt = $gemeten.ToString('s'); platforms = $res; doel = $doel }
 $json = $out | ConvertTo-Json -Depth 8
 $js = if($code){ "window.KW_ENC = " + ((Protect-Text $json) | ConvertTo-Json -Compress) + ";" } else { "window.KW_STATS = " + $json + ";" }
 [IO.File]::WriteAllText($outF, $js, (New-Object Text.UTF8Encoding $false))

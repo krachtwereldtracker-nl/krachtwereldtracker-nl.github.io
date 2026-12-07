@@ -266,7 +266,9 @@ function bouw(S){
     const nu = new Date(); nu.setHours(0,0,0,0);
     const momenten = y => [[y,0,1,"nieuwjaar","🥂"],[y,5,21,"de zomer","☀️"]]
       .map(([j,m,d,n,e])=>({datum:new Date(j,m,d),naam:n,emoji:e}));
-    const dl = [...momenten(nu.getFullYear()),...momenten(nu.getFullYear()+1)].find(x=>x.datum>nu);
+    const lijst = [...momenten(nu.getFullYear()),...momenten(nu.getFullYear()+1)];
+    const vast = D.deadline ? lijst.find(x=>x.datum.getTime()===new Date(D.deadline+"T00:00").getTime() && x.datum>nu) : null;
+    const dl = vast || lijst.find(x=>x.datum>nu);   // deadline verstreken zonder te halen? dan het volgende moment
     document.getElementById("doelKicker").textContent = `Doel vóór ${dl.naam} ${dl.emoji}`;
     const dagenTot = Math.round((dl.datum-nu)/864e5);
     if (D.vorig && (Date.now()-new Date(D.vorig.gehaaldOp)) < 14*864e5)
