@@ -262,9 +262,9 @@ function bouw(S){
   const D = S.doel, svg = document.getElementById("ringSvg");
   if (D && totaal) {
     const rest = Math.max(0, D.doel - totaal);
-    // deadline = eerstvolgende seizoen/nieuwjaar; niet gehaald? dan schuift hij door naar de volgende
+    // deadline = eerstvolgende nieuwjaar of zomer; niet gehaald? dan schuift hij door naar de volgende
     const nu = new Date(); nu.setHours(0,0,0,0);
-    const momenten = y => [[y,0,1,"nieuwjaar","🎆"],[y,2,20,"de lente","🌷"],[y,5,21,"de zomer","☀️"],[y,8,23,"de herfst","🍂"],[y,11,21,"de winter","❄️"]]
+    const momenten = y => [[y,0,1,"nieuwjaar","🥂"],[y,5,21,"de zomer","☀️"]]
       .map(([j,m,d,n,e])=>({datum:new Date(j,m,d),naam:n,emoji:e}));
     const dl = [...momenten(nu.getFullYear()),...momenten(nu.getFullYear()+1)].find(x=>x.datum>nu);
     document.getElementById("doelKicker").textContent = `Doel vóór ${dl.naam} ${dl.emoji}`;
