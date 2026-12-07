@@ -182,7 +182,7 @@ if($sa -and $sa.apiKey){
     $p = $x.p
     if(-not $x.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $state[$p]
-    $due = (-not $st) -or (($now - [datetime]$st.t).TotalHours -ge ([double]$x.uren - 0.1))
+    $due = (-not $st) -or (([datetime]$st.t).Date -lt $now.Date)   # alle kanalen 1x per dag, in de eerste run na middernacht
     if($due){
       try{
         $r = Invoke-RestMethod $x.url -Headers @{ 'x-api-token' = $sa.apiKey } -TimeoutSec 90
@@ -219,7 +219,7 @@ if($ob){
     $p = $j.p
     if(-not $j.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $obState[$p]
-    $due = (-not $st) -or (($now - [datetime]$st.t).TotalHours -ge ([double]$ob.elkeUren - 0.1))
+    $due = (-not $st) -or (([datetime]$st.t).Date -lt $now.Date)   # alle kanalen 1x per dag, in de eerste run na middernacht
     if($due){
       try{
         $html = (Invoke-WebRequest -UseBasicParsing $j.url -Headers $hdr -TimeoutSec 45).Content

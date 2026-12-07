@@ -263,13 +263,13 @@ function bouw(S){
     const alleDag = Object.values(P).every(p=>has(p.perDag));
     const totDag = alleDag ? Object.values(P).reduce((s,p)=>s+p.perDag,0) : null;
     let tekst = `Nu <b>${fmt(totaal)}</b> volgers, nog <b>${fmt(rest)}</b> te gaan.<br>`;
-    if (totDag === null) tekst += `Nieuwe volgers per dag: <b>vanaf morgen</b> zichtbaar.`;
-    else {
-      tekst += `Gemiddeld <b>${pd(totDag)}</b> nieuwe volgers per dag.`;
-      if (totDag > 0 && rest > 0) {
-        const klaar = new Date(Date.now() + Math.ceil(rest/totDag)*864e5);
-        tekst += ` Op dit tempo halen we het rond <b>${klaar.toLocaleDateString("nl-NL",{day:"numeric",month:"long"})}</b>.`;
-      }
+    const alleGist = Object.values(P).every(p=>has(p.sindsGisteren));
+    tekst += alleGist
+      ? `Nieuwe volgers sinds gisteren: <b>${pd(Object.values(P).reduce((s,p)=>s+p.sindsGisteren,0))}</b>.`
+      : `Nieuwe volgers sinds gisteren: <b>vanaf morgen</b> zichtbaar.`;
+    if (totDag > 0 && rest > 0) {
+      const klaar = new Date(Date.now() + Math.ceil(rest/totDag)*864e5);
+      tekst += ` Op dit tempo halen we het rond <b>${klaar.toLocaleDateString("nl-NL",{day:"numeric",month:"long"})}</b>.`;
     }
     document.getElementById("doelTekst").innerHTML = tekst;
     document.getElementById("legend").innerHTML = Object.entries(P).map(([k,p])=>`
