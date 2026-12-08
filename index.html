@@ -142,11 +142,13 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .wolk i+i{bottom:-58px;width:20px;height:20px;border-width:4px}
 .wolk.l i{right:70px}.wolk.l i+i{right:40px}
 .wolk.r i{left:70px}.wolk.r i+i{left:40px}
-.vkaart{display:grid;grid-template-columns:1.25fr 1fr;margin-top:60px;background:var(--wit);border-radius:36px;box-shadow:0 10px 40px rgba(0,0,0,.06);overflow:hidden}
-.vkaart>div{padding:44px 50px 40px}
+/* grote cijfers in Montserrat (OFL): de 2 van Carlito heeft een inkeping die op dit formaat lelijk oogt */
+@font-face{font-family:"KW Cijfers";src:url(fonts/montserrat-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:block}
+.vkaart{display:grid;grid-template-columns:1.35fr 1fr;margin-top:60px;background:var(--wit);border-radius:36px;box-shadow:0 10px 40px rgba(0,0,0,.06);overflow:hidden}
+.vkaart>div{padding:44px 44px 40px}
 .vkaart>div+div{border-left:3px solid var(--zand)}
 .vkaart .emo{width:64px;height:64px;margin:0;vertical-align:0;display:block}
-.vkaart b{display:block;font-size:150px;line-height:.95;letter-spacing:-4px;margin-top:22px;white-space:nowrap}
+.vkaart b{display:block;font-family:"KW Cijfers","KW Sans",sans-serif;font-weight:800;font-size:114px;line-height:1;letter-spacing:0;margin-top:26px;white-space:nowrap}
 .vkaart span{display:block;font-size:36px;color:var(--bruin);margin-top:12px}
 </style>
 </head>
