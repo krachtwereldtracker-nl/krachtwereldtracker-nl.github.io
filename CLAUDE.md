@@ -55,3 +55,4 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
   test met een kopie + onversleutelde `window.KW_STATS` in data.js, of via het Chrome DevTools-protocol.
 - Emoji's zijn plaatjes (emoji/<code>.svg, Twemoji, CC-BY 4.0) via E("code") in index.html: de Samsung-tv-browser toont gewone emoji's zwart. Geen tekst-emoji's meer gebruiken.
 - Lettertype zit in de site zelf (fonts/carlito-*.woff2, Calibri-gelijk, OFL) zodat het op de tv identiek en scherp is. Overgang tussen dia's = groene veeg + wit vlak met groot logo (appel.svg, vectorversie van het echte appeltje uit logo.png) in het midden (#wipe, show()/wissel()); ?static slaat die over.
+- Stand-by: wakker() vraagt een Screen Wake Lock aan + speelt een onzichtbare canvas-video (na 'Openen'/OK). Tv-instellingen (Eco/Automatisch uitschakelen) kan de site niet overrulen.

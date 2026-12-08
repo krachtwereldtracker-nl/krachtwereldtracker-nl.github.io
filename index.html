@@ -385,7 +385,20 @@ function wissel(i){
   clearTimeout(timer); timer=setTimeout(()=>show(cur+1),dur);
 }
 // volledig scherm (ook voor de browser van een Samsung/smart-tv)
-function volScherm(){ const d=document.documentElement; try{ (d.requestFullscreen||d.webkitRequestFullscreen||d.webkitRequestFullScreen||function(){}).call(d); }catch(e){} setTimeout(fit,300); }
+function volScherm(){ const d=document.documentElement; try{ (d.requestFullscreen||d.webkitRequestFullscreen||d.webkitRequestFullScreen||function(){}).call(d); }catch(e){} setTimeout(fit,300); wakker(); }
+// scherm wakker houden (tv/computer niet op stand-by laten gaan)
+let wakeLock=null, wakkerVideo=null;
+async function wakker(){
+  try{ if("wakeLock" in navigator && !wakeLock){ wakeLock=await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release",()=>{wakeLock=null;}); } }catch(e){}
+  // reserve voor tv-browsers zonder wake lock: een onzichtbaar, stil 'filmpje' laten spelen
+  try{ if(!wakkerVideo){ const c=document.createElement("canvas"); c.width=c.height=2; const x=c.getContext("2d");
+      wakkerVideo=document.createElement("video"); wakkerVideo.muted=true; wakkerVideo.playsInline=true; wakkerVideo.setAttribute("playsinline","");
+      wakkerVideo.style.cssText="position:fixed;width:1px;height:1px;opacity:.01;left:0;top:0;pointer-events:none";
+      if(c.captureStream){ wakkerVideo.srcObject=c.captureStream(1); let k=0; setInterval(()=>{ x.fillStyle=(k++%2)?"#f4efea":"#f3eee9"; x.fillRect(0,0,2,2); },1000); }
+      document.body.appendChild(wakkerVideo); }
+    wakkerVideo.play().catch(()=>{}); }catch(e){}
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") wakker(); });
 addEventListener("click",()=>{ if(!document.fullscreenElement && !document.webkitFullscreenElement && document.getElementById("slot").classList.contains("weg")) volScherm(); });
 document.addEventListener("fullscreenchange",fit); document.addEventListener("webkitfullscreenchange",fit);
 addEventListener("keydown",e=>{
