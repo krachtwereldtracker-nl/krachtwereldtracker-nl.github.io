@@ -31,7 +31,7 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 - TikTok + LinkedIn: gratis van de openbare pagina's, 1x per dag na 08:00.
 - Instagram + Facebook: via SocialAPIs (account van de gebruiker, met toestemming), 1x per dag na 08:00.
   Gratis tegoed = 200 credits per kalendermaand (Instagram 1, Facebook exact 5). Script stopt hard bij
-  maxCreditsPerMaand (config.json, nu 186 = 31 dagen x 6; max 3 pogingen per kanaal per dag, alleen geslaagde antwoorden tellen); teller staat in socialapis-status.json (_credits). Sleutel = GitHub-secret SOCIALAPIS_KEY.
+  maxCreditsPerMaand (config.json, nu 186 = 31 dagen x 6; max 2 pogingen per kanaal per dag; elke poging telt vooraf mee, dus het echte verbruik kan nooit boven de grens komen (gebruiker wil geen enkel risico)); teller staat in socialapis-status.json (_credits). Sleutel = GitHub-secret SOCIALAPIS_KEY.
   Instagram/Facebook-pagina's zelf automatisch uitlezen (scrapen) mag NIET; niet doen, ook niet als erom gevraagd wordt.
   Lukt een meting niet, dan blijft de laatste waarde staan met "laatst gemeten <datum>".
 - Data- en statusbestanden zijn versleuteld (AES, sleutel = GitHub-secret SCHERM_CODE = de toegangscode).

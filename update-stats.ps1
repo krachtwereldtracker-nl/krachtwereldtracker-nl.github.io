@@ -188,15 +188,15 @@ if($sa){   # zonder sleutel: geen nieuwe metingen, wel de laatst bekende waarde 
     $maand = $now.ToString('yyyy-MM'); if(-not $state['_credits'] -or $state['_credits'].maand -ne $maand){ $state['_credits'] = [pscustomobject]@{ maand=$maand; verbruikt=0 } }
     $max = if($sa.maxCreditsPerMaand){ [int]$sa.maxCreditsPerMaand } else { 190 }
     if($due -and $sa.apiKey -and ($state['_credits'].verbruikt + $kosten) -gt $max){ Write-Log "SocialAPIs $($p): maandlimiet van $max credits bereikt, overgeslagen"; $due = $false }
-    # max. 3 pogingen per dag; na een antwoord zonder volgersaantal (wel betaald) niet meer opnieuw die dag
+    # max. 2 pogingen per dag; na een antwoord zonder volgersaantal (wel betaald) niet meer opnieuw die dag
     $pk = "_poging_$p"; $vd = $now.ToString('yyyy-MM-dd')
     if(-not $state[$pk] -or $state[$pk].d -ne $vd){ $state[$pk] = [pscustomobject]@{ d=$vd; n=0; stop=$false } }
-    if($due -and ($state[$pk].stop -or $state[$pk].n -ge 3)){ $due = $false }
+    if($due -and ($state[$pk].stop -or $state[$pk].n -ge 2)){ $due = $false }
     if($due -and $sa.apiKey){
       $state[$pk].n++
+      $state['_credits'].verbruikt += $kosten   # vooraf tellen (ook bij fouten): de teller is nooit lager dan het echte verbruik
       try{
         $r = Invoke-RestMethod $x.url -Headers @{ 'x-api-token' = $sa.apiKey } -TimeoutSec 90
-        $state['_credits'].verbruikt += $kosten   # alleen een geslaagd antwoord kost credits (fouten niet)
         $v = Find-Followers $r 0
         if($null -ne $v){ $state[$p] = [pscustomobject]@{ t=$now.ToString('s'); v=$v } }
         else {
