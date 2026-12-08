@@ -16,7 +16,7 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 
 ## Dia's (index.html)
 1. Overzicht: "Samen X volgers sterk 💪" + 4 kaarten (Instagram, TikTok, Facebook, LinkedIn), maand/jaar automatisch.
-2-5. Per kanaal: kop, groot volgersaantal, kaart met logo + handle + "Like en deel onze posts" + Krachtwereld-appeltje (appel.png).
+2-5. Per kanaal: kop, groot volgersaantal, kaart met logo + handle + "Like en deel onze posts" + Krachtwereld-appeltje (appel.svg).
    Koppen: Instagram "Elke dag in beeld 📸", TikTok "Laat zien wie we zijn 🚀", Facebook "Onze vaste community 🤝",
    LinkedIn "Werkgevers & zakelijk netwerk 💼". Geen "volg ons" (personeel volgt al).
 6. Topvideo (een na laatste dia, id="topvideo"): "Onze best bekeken video 🎬", groot aantal weergaven + blokje likes,
@@ -27,7 +27,7 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 7. Doel: "Doel vóór nieuwjaar/de zomer", doelgetal, blokjes (volgers nu, volgers te gaan, vandaag erbij, dagen tot),
    per app nieuwe volgers als dik zwart getal + groen ▲ / rood ▼, ring = totaal/doel per kanaal gekleurd,
    begint bovenaan en loopt tegen de klok in; leeg deel = dunne lichte lijn (geen stippels).
-- Stijl: Calibri, crème achtergrond op elke dia, echte Krachtwereld-logo's (logo.png), officiële gekleurde app-logo's,
+- Stijl: Calibri, crème achtergrond op elke dia, echte Krachtwereld-logo (appel.svg + logo-tekst.png naast elkaar; logo.png is het oude logo en wordt niet meer gebruikt), officiële gekleurde app-logo's,
   LinkedIn donkerblauw #0B1F3A. Dia's duren 22-28 s. Rechtsonder "Bijgewerkt: <moment van laatste meting>".
 
 ## Cijfers (update-stats.ps1 + .github/workflows/update.yml)
@@ -68,3 +68,5 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 - Vóór elke SocialAPIs-call vraagt het script het echte tegoed op (GET https://api.socialapis.io/usage, gratis). Blijft er na de call minder over dan reserveCredits (config.json), dan wordt niet gemeten. Tegoed reset op de 7e van de maand (abonnementscyclus), niet op de 1e.
 - Keuze gebruiker (8 dec): Instagram + Facebook ELKE dag meten, geen reserve nodig (reserveCredits 0, maxCreditsPerMaand 200). Het echte tegoed (/usage) is de grens; 6 credits/dag past altijd in 200 per cyclus.
 - Tv op het werk = LG webOS (geen Samsung). Start op 'Startpagina'; LG kan de browser niet vanzelf openen. Gebruiker opent de site met Snelle toegang (cijfertoets ingedrukt houden -> Webbrowser, startpagina = /?tv). Volledig automatisch kan alleen met laptop of streamingstick via HDMI.
+- Appeltje (8 dec, keuze gebruiker "A"): appel.svg in de kleuren van de foto die de gebruiker stuurde: appel #a5c46f, blad #66a465 (één kleur),
+  halter donker #1c1c1b met afgeronde hoeken (rx 4). Wordt overal gebruikt: logo linksonder, codescherm, "Like en deel"-icoontje, overgang (#wipe).

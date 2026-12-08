@@ -61,7 +61,10 @@ body.loopt{cursor:none}
 @keyframes up{to{opacity:1;transform:none}}
 
 /* vaste elementen */
-.logo{position:absolute;left:140px;bottom:46px;height:62px;z-index:5}
+/* logo = appeltje (appel.svg, scherp) + woord (logo-tekst.png), samen even groot als het oude logo.png */
+.logo{position:absolute;left:140px;bottom:46px;height:62px;z-index:5;display:flex}
+.logo img,.slotlogo img{height:100%;width:auto;display:block}
+.slotlogo{height:110px;display:flex}
 #progress{position:absolute;left:0;bottom:0;height:10px;background:var(--groen);width:0;z-index:6}
 .dots{position:absolute;right:140px;bottom:70px;display:flex;gap:12px;z-index:5}
 .dots i{width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.15);transition:.4s}
@@ -70,7 +73,6 @@ body.loopt{cursor:none}
 
 /* codescherm */
 #slot{position:absolute;inset:0;z-index:20;background:var(--creme);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px}
-#slot img{height:110px}
 #slot h1{font-size:56px;margin-top:40px}
 #slot input{font:700 64px Calibri,Carlito,sans-serif;text-align:center;letter-spacing:10px;width:560px;padding:18px 24px;border:4px solid var(--zand);border-radius:24px;background:var(--wit);outline:none}
 #slot input:focus{border-color:var(--groen)}
@@ -204,7 +206,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
     </div>
   </section>
 
-  <img class="logo" src="logo.png" alt="krachtwereld.nl">
+  <div class="logo" role="img" aria-label="krachtwereld.nl"><img src="appel.svg" alt=""><img src="logo-tekst.png" alt=""></div>
   <div class="dots" id="dots"></div>
   <div class="stamp" id="stamp"></div>
   <div id="progress"></div>
@@ -212,7 +214,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 
   <!-- CODESCHERM -->
   <form id="slot" class="weg" autocomplete="off">
-    <img src="logo.png" alt="krachtwereld.nl">
+    <div class="slotlogo" role="img" aria-label="krachtwereld.nl"><img src="appel.svg" alt=""><img src="logo-tekst.png" alt=""></div>
     <h1>Teamruimte</h1>
     <input id="codeIn" type="password" placeholder="code" aria-label="Code">
     <button type="submit">Openen</button>
