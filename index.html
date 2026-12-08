@@ -17,6 +17,11 @@
 /* eigen lettertype (Calibri-gelijk), zodat het op elke tv/browser exact hetzelfde en scherp is */
 @font-face{font-family:"KW Sans";src:url(fonts/carlito-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"KW Sans";src:url(fonts/carlito-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block}
+/* alle cijfers in Montserrat (OFL): de 2 van Carlito heeft een inkeping die groot lelijk oogt.
+   .cijf = getal midden in een kop (iets kleiner, zodat het even groot oogt als de letters) */
+@font-face{font-family:"KW Cijfers";src:url(fonts/montserrat-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:block}
+.card .num,.mega,.ring-txt b,.chip b,.leg .pc,.vkaart b,.cijf{font-family:"KW Cijfers","KW Sans",sans-serif;font-weight:800;font-variant-numeric:lining-nums;letter-spacing:0}
+.cijf{font-size:.86em}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:var(--creme);overflow:hidden}
 body{font-family:"KW Sans",Calibri,Carlito,"Segoe UI",sans-serif;color:var(--zwart);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
@@ -90,13 +95,13 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .card .brand{width:92px;height:92px}
 .card .name{font-size:32px;font-weight:700;margin-top:30px}
 .card .handle{font-size:24px;color:#8a8077}
-.card .num{font-size:96px;font-weight:700;line-height:1;margin-top:28px;letter-spacing:-2px}
+.card .num{font-size:84px;line-height:1;margin-top:30px;white-space:nowrap}
 .card .lbl{font-size:26px;color:#8a8077;margin-top:6px}
 
 /* platform-dia */
 .split{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center;height:100%}
 .kicker .brand{width:76px;height:76px}
-.mega{font-size:260px;font-weight:700;line-height:.9;letter-spacing:-6px;margin-top:40px}
+.mega{font-size:210px;line-height:1;margin-top:40px;white-space:nowrap}
 .sub{font-size:44px;color:var(--bruin);margin-top:16px}
 .sub .oud{font-size:30px;opacity:.75}
 .volg{background:var(--wit);border-radius:36px;box-shadow:0 10px 40px rgba(0,0,0,.06);height:700px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -112,14 +117,15 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .ring-bg{stroke:#e4dcd2}
 .seg{transition:stroke-dasharray 2s cubic-bezier(.2,.8,.2,1) .4s}
 .ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.ring-txt b{font-size:150px;line-height:1;letter-spacing:-4px}
+.ring-txt b{font-size:100px;line-height:1;white-space:nowrap}
+.ring-txt span{margin-top:14px}
 .ring-txt span{font-size:32px;font-weight:700}
 .legend{margin-top:40px;display:flex;flex-direction:column;gap:16px}
 .pijl{font-style:normal;font-size:.6em;margin-left:.25em;vertical-align:.15em}
 .pijl.op{color:#2e9e3a}.pijl.neer{color:#d23b3b}
 .chips{display:flex;gap:16px;margin-top:34px;flex-wrap:nowrap}
 .chip{background:#fff;border-radius:22px;padding:18px 24px;box-shadow:0 6px 24px rgba(59,54,49,.07);white-space:nowrap}
-.chip b{display:block;font-size:46px;line-height:1;color:var(--zwart)}
+.chip b{display:block;font-size:42px;line-height:1;color:var(--zwart)}
 .chip span{display:block;font-size:24px;color:var(--bruin);margin-top:8px}
 .emo{display:inline-block;width:1.05em;height:1.05em;vertical-align:-0.15em;margin-left:.05em}
 .chip b.n,.leg .nm b.n{display:inline;font-size:inherit;color:var(--zwart)}
@@ -128,7 +134,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .leg .brand{width:56px;height:56px}
 .leg .nm b{font-weight:700}
 .leg .nm span{color:#8a8077;font-size:28px;margin-left:10px}
-.leg .pc{font-weight:700;font-size:40px}
+.leg .pc{font-size:36px;text-align:right}
 
 /* topvideo: filmpje in een telefoon, reacties zweven er in getekende wolkjes omheen */
 .vstage{position:relative;height:830px}
@@ -142,13 +148,11 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .wolk i+i{bottom:-58px;width:20px;height:20px;border-width:4px}
 .wolk.l i{right:70px}.wolk.l i+i{right:40px}
 .wolk.r i{left:70px}.wolk.r i+i{left:40px}
-/* grote cijfers in Montserrat (OFL): de 2 van Carlito heeft een inkeping die op dit formaat lelijk oogt */
-@font-face{font-family:"KW Cijfers";src:url(fonts/montserrat-800.woff2) format("woff2");font-weight:800;font-style:normal;font-display:block}
 .vkaart{display:grid;grid-template-columns:1.35fr 1fr;margin-top:60px;background:var(--wit);border-radius:36px;box-shadow:0 10px 40px rgba(0,0,0,.06);overflow:hidden}
 .vkaart>div{padding:44px 44px 40px}
 .vkaart>div+div{border-left:3px solid var(--zand)}
 .vkaart .emo{width:64px;height:64px;margin:0;vertical-align:0;display:block}
-.vkaart b{display:block;font-family:"KW Cijfers","KW Sans",sans-serif;font-weight:800;font-size:114px;line-height:1;letter-spacing:0;margin-top:26px;white-space:nowrap}
+.vkaart b{display:block;font-size:114px;line-height:1;margin-top:26px;white-space:nowrap}
 .vkaart span{display:block;font-size:36px;color:var(--bruin);margin-top:12px}
 </style>
 </head>
@@ -319,7 +323,7 @@ function bouw(S){
   const maandNu = new Date().toLocaleDateString("nl-NL",{month:"long",year:"numeric"});
   document.getElementById("periode").textContent = maandNu.charAt(0).toUpperCase()+maandNu.slice(1);
   document.getElementById("totaalKop").innerHTML = totaal
-    ? `Samen <span class="hl" data-n="${totaal}"></span> volgers sterk ${E("1f4aa")}` : `Samen sterk op social ${E("1f4aa")}`;
+    ? `Samen <span class="hl cijf" data-n="${totaal}"></span> volgers sterk ${E("1f4aa")}` : `Samen sterk op social ${E("1f4aa")}`;
 
   document.getElementById("cards").innerHTML = Object.entries(P).map(([k,p],i)=>`
     <div class="card in d${i+2}">
@@ -360,7 +364,7 @@ function bouw(S){
     const dagenTot = Math.round((dl.datum-nu)/864e5);
     if (D.vorig && (Date.now()-new Date(D.vorig.gehaaldOp)) < 14*864e5)
       document.getElementById("doelKicker").innerHTML = `${E("1f389")} Doel van ${fmt(D.vorig.doel)} gehaald! Nieuw doel`;
-    document.getElementById("doelTitel").innerHTML = `${fmt(D.doel)} volgers`;
+    document.getElementById("doelTitel").innerHTML = `<span class="cijf">${fmt(D.doel)}</span> volgers`;
     document.getElementById("doelPct").textContent = p1(Math.min(100, totaal/D.doel*100));
     const pd = v => `<b class="n">${Math.abs(v).toLocaleString("nl-NL",{maximumFractionDigits:1})}</b>` + (v>0?`<i class="pijl op">▲</i>`:v<0?`<i class="pijl neer">▼</i>`:"");
     const alleDag = Object.values(P).every(p=>has(p.perDag));
