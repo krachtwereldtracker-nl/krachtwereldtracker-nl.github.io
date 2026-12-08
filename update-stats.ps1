@@ -183,7 +183,7 @@ if($sa){   # zonder sleutel: geen nieuwe metingen, wel de laatst bekende waarde 
     if(-not $x.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $state[$p]
     # Instagram + Facebook via SocialAPIs: 1x per dag na 08:00 (gratis tegoed = 200 credits per kalendermaand)
-    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and $now.Hour -ge 8)
+    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and ($now.Hour -ge 8 -or ($now.Hour -eq 7 -and $now.Minute -ge 25)))
     $kosten = if($p -eq 'facebook' -and $sa.facebookExact){ 5 } else { 1 }
     $maand = $now.ToString('yyyy-MM'); if(-not $state['_credits'] -or $state['_credits'].maand -ne $maand){ $state['_credits'] = [pscustomobject]@{ maand=$maand; verbruikt=0 } }
     $max = if($sa.maxCreditsPerMaand){ [int]$sa.maxCreditsPerMaand } else { 190 }
@@ -226,7 +226,7 @@ if($ob){
     $p = $j.p
     if(-not $j.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $obState[$p]
-    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and $now.Hour -ge 8)   # alle kanalen tegelijk, 1x per dag na 08:00
+    $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and ($now.Hour -ge 8 -or ($now.Hour -eq 7 -and $now.Minute -ge 25)))   # alle kanalen tegelijk, 1x per dag na 08:00
     if($due){
       try{
         $html = (Invoke-WebRequest -UseBasicParsing $j.url -Headers $hdr -TimeoutSec 45).Content

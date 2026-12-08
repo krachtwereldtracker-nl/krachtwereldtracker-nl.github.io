@@ -2,6 +2,7 @@ name: Cijfers bijwerken
 on:
   schedule:
     - cron: '7 * * * *'     # elk uur
+    - cron: '35 5,6 * * *'  # extra run rond 07:35 (zomer- en wintertijd), zodat de cijfers om 08:00 klaarstaan
   workflow_dispatch:         # handmatig starten kan ook
 permissions:
   contents: write

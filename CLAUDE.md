@@ -26,7 +26,7 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
   LinkedIn donkerblauw #0B1F3A. Dia's duren 22-28 s. Rechtsonder "Bijgewerkt: <moment van laatste meting>".
 
 ## Cijfers (update-stats.ps1 + .github/workflows/update.yml)
-- GitHub Action draait elk uur (cron `7 * * * *`); alle kanalen worden tegelijk 1x per dag gemeten, in de eerste run na 08:00. Blokje "vandaag erbij" = laatste meting min de laatste meting van gisteren.
+- GitHub Action draait elk uur (cron `7 * * * *`); alle kanalen worden tegelijk 1x per dag gemeten, in de eerste run vanaf 07:25 (extra cron rond 07:35), zodat het om 08:00 klaarstaat. De pagina kijkt elke 5 min of data.js veranderd is en herlaadt dan; na stand-by (tijdsprong) herlaadt hij direct. Blokje "vandaag erbij" = laatste meting min de laatste meting van gisteren.
 - ALLEEN echte cijfers, nooit verzinnen. Percentages nooit naar boven afronden.
 - TikTok + LinkedIn: gratis van de openbare pagina's, 1x per dag na 08:00.
 - Instagram + Facebook: via SocialAPIs (account van de gebruiker, met toestemming), 1x per dag na 08:00.

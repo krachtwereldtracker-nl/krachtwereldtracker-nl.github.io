@@ -430,6 +430,15 @@ haalData().then(S=>{
   document.body.classList.add("loopt");
   show((+Q.get("s")||1)-1);
   setTimeout(()=>location.reload(), INSTELLING.verversMinuten*60000);
+  // nieuwe cijfers meteen tonen: elke 5 minuten kijken of data.js veranderd is,
+  // en direct na het aanzetten van de tv (stand-by / slaapstand gedetecteerd)
+  let basis=null;
+  const check=async()=>{ try{ const t=await (await fetch("data.js?c="+Date.now(),{cache:"no-store"})).text();
+      if(basis===null) basis=t; else if(t!==basis) location.reload(); }catch(e){} };
+  check(); setInterval(check, 5*60000);
+  let tik=Date.now();
+  setInterval(()=>{ const nu=Date.now(); if(nu-tik>120000) location.reload(); tik=nu; }, 20000);   // tijdsprong = tv was uit
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") check(); });
 });
 </script>
 </body>
