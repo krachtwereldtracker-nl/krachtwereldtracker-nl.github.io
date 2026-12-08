@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/carlito-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/carlito-700.woff2" as="font" type="font/woff2" crossorigin>
 <title>Teamruimte</title>
 <style>
 /* ============ HUISSTIJL krachtwereld.nl ============ */
@@ -12,15 +14,31 @@
   --zwart:#1d1d1c; --bruin:#3b3631;
   --beige:#cbbcae; --zand:#e4dbd2; --creme:#f4efea; --wit:#ffffff;
 }
+/* eigen lettertype (Calibri-gelijk), zodat het op elke tv/browser exact hetzelfde en scherp is */
+@font-face{font-family:"KW Sans";src:url(fonts/carlito-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"KW Sans";src:url(fonts/carlito-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:block}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:100%;height:100%;background:var(--creme);overflow:hidden}
-body{font-family:Calibri,Carlito,"Segoe UI",sans-serif;color:var(--zwart)}
+body{font-family:"KW Sans",Calibri,Carlito,"Segoe UI",sans-serif;color:var(--zwart);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+img{image-rendering:auto}
 body.loopt{cursor:none}
 
 #stage{position:absolute;width:1920px;height:1080px;left:50%;top:50%;transform-origin:center;overflow:hidden;background:var(--creme)}
 
 .slide{position:absolute;inset:0;padding:110px 140px 140px;opacity:0;visibility:hidden;transition:opacity 1s ease, visibility 0s 1s}
 .slide.active{opacity:1;visibility:visible;transition:opacity 1s ease}
+/* overgang: groene veeg in huisstijl */
+#stage.veeg .slide,#stage.veeg .slide.active{transition:none}
+.slide.active.zoom{animation:zoomIn 1.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes zoomIn{from{transform:scale(1.035)}to{transform:none}}
+#wipe{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+#wipe i{position:absolute;top:-60px;bottom:-60px;left:-300px;width:2520px;transform:translateX(-2900px) skewX(-14deg);will-change:transform}
+#wipe .w2{background:var(--groen-donker)}
+#wipe .w1{background:var(--groen);display:flex;align-items:center;justify-content:center}
+#wipe .w1 img{height:150px;transform:skewX(14deg);filter:brightness(0) invert(1);opacity:.95}
+#wipe.gaat .w2{animation:veeg 1.25s cubic-bezier(.77,0,.18,1) both}
+#wipe.gaat .w1{animation:veeg 1.25s cubic-bezier(.77,0,.18,1) .09s both}
+@keyframes veeg{from{transform:translateX(-2900px) skewX(-14deg)}to{transform:translateX(2900px) skewX(-14deg)}}
 
 .slide .in{opacity:0;transform:translateY(40px)}
 .slide.active .in{animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -143,6 +161,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
   <div class="dots" id="dots"></div>
   <div class="stamp" id="stamp"></div>
   <div id="progress"></div>
+  <div id="wipe"><i class="w2"></i><i class="w1"><img src="appel.png" alt=""></i></div>
 
   <!-- CODESCHERM -->
   <form id="slot" class="weg" autocomplete="off">
@@ -331,12 +350,23 @@ const stage=document.getElementById("stage"), slides=[...document.querySelectorA
 const dots=document.getElementById("dots"), bar=document.getElementById("progress");
 dots.innerHTML=slides.map(()=>"<i></i>").join("");
 let cur=-1, timer;
+const wipe=document.getElementById("wipe");
 function show(i){
-  if(cur>=0) slides[cur].classList.remove("active");
+  // eerste dia en testmodus direct; daarna met de groene veeg
+  if(cur>=0 && !new URLSearchParams(location.search).has("static")){
+    clearTimeout(timer); wipe.classList.remove("gaat"); void wipe.offsetWidth; wipe.classList.add("gaat");
+    timer=setTimeout(()=>{ stage.classList.add("veeg"); wissel(i); void stage.offsetWidth; stage.classList.remove("veeg"); },680);
+    setTimeout(()=>wipe.classList.remove("gaat"),1450);
+    return;
+  }
+  wissel(i);
+}
+function wissel(i){
+  if(cur>=0) slides[cur].classList.remove("active","zoom");
   cur=(i+slides.length)%slides.length; const s=slides[cur];
   segs.forEach(c=>{c.style.transition="none"; c.style.strokeDasharray=`0 ${C}`;});
   void s.offsetWidth;
-  s.classList.add("active");
+  s.classList.add("active","zoom");
   [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===cur));
   s.querySelectorAll("[data-n]").forEach(el=>countUp(el));
   const vul=()=>segs.forEach(c=>{c.style.transition=""; c.style.strokeDasharray=`${c.dataset.len} ${C}`;});
