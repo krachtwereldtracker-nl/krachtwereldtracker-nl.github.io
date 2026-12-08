@@ -53,3 +53,4 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 - `?static` = zonder animaties (voor screenshots), `?s=N` = start op dia N.
 - Headless Chrome-screenshots van de versleutelde live-site zijn soms leeg (ontsleutelen is async):
   test met een kopie + onversleutelde `window.KW_STATS` in data.js, of via het Chrome DevTools-protocol.
+- Emoji's zijn plaatjes (emoji/<code>.svg, Twemoji, CC-BY 4.0) via E("code") in index.html: de Samsung-tv-browser toont gewone emoji's zwart. Geen tekst-emoji's meer gebruiken.

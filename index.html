@@ -95,6 +95,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .chip{background:#fff;border-radius:22px;padding:18px 24px;box-shadow:0 6px 24px rgba(59,54,49,.07);white-space:nowrap}
 .chip b{display:block;font-size:46px;line-height:1;color:var(--zwart)}
 .chip span{display:block;font-size:24px;color:var(--bruin);margin-top:8px}
+.emo{display:inline-block;width:1.05em;height:1.05em;vertical-align:-0.15em;margin-left:.05em}
 .chip b.n,.leg .nm b.n{display:inline;font-size:inherit;color:var(--zwart)}
 .leg{display:grid;grid-template-columns:22px 56px 1fr auto;align-items:center;gap:20px;font-size:34px}
 .leg .kl{width:22px;height:22px;border-radius:6px}
@@ -156,16 +157,17 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 <!-- cijfers (versleuteld met de code), worden elk uur automatisch bijgewerkt -->
 <script>document.write('<script src="data.js?v='+Date.now()+'"><\/script>');</script>
 <script>
+const E = c => `<img class="emo" src="emoji/${c}.svg" alt="">`;   // emoji als plaatje: werkt ook op smart-tv's
 /* =====================================================================
    INSTELLINGEN
    ===================================================================== */
 const INSTELLING = {
   verversMinuten: 60,
   platforms: {
-    instagram:{naam:"Instagram", handle:"@krachtwereld.nl", kleur:"#E1306C", kop:"Elke dag<br>in beeld 📸"},
-    tiktok:   {naam:"TikTok",    handle:"@krachtwereld.nl", kleur:"#1d1d1c", kop:"Laat zien<br>wie we zijn 🚀"},
-    facebook: {naam:"Facebook",  handle:"/krachtwereld.nl", kleur:"#0866FF", kop:"Onze vaste<br>community 🤝"},
-    linkedin: {naam:"LinkedIn",  handle:"krachtwereld.nl",  kleur:"#0B1F3A", kop:"Werkgevers &<br>zakelijk netwerk 💼"}
+    instagram:{naam:"Instagram", handle:"@krachtwereld.nl", kleur:"#E1306C", kop:`Elke dag<br>in beeld ${E("1f4f8")}`},
+    tiktok:   {naam:"TikTok",    handle:"@krachtwereld.nl", kleur:"#1d1d1c", kop:`Laat zien<br>wie we zijn ${E("1f680")}`},
+    facebook: {naam:"Facebook",  handle:"/krachtwereld.nl", kleur:"#0866FF", kop:`Onze vaste<br>community ${E("1f91d")}`},
+    linkedin: {naam:"LinkedIn",  handle:"krachtwereld.nl",  kleur:"#0B1F3A", kop:`Werkgevers &<br>zakelijk netwerk ${E("1f4bc")}`}
   }
 };
 /* ===================================================================== */
@@ -236,7 +238,7 @@ function bouw(S){
   const maandNu = new Date().toLocaleDateString("nl-NL",{month:"long",year:"numeric"});
   document.getElementById("periode").textContent = maandNu.charAt(0).toUpperCase()+maandNu.slice(1);
   document.getElementById("totaalKop").innerHTML = totaal
-    ? `Samen <span class="hl" data-n="${totaal}"></span> volgers sterk 💪` : "Samen sterk op social 💪";
+    ? `Samen <span class="hl" data-n="${totaal}"></span> volgers sterk ${E("1f4aa")}` : `Samen sterk op social ${E("1f4aa")}`;
 
   document.getElementById("cards").innerHTML = Object.entries(P).map(([k,p],i)=>`
     <div class="card in d${i+2}">
@@ -268,15 +270,15 @@ function bouw(S){
     const rest = Math.max(0, D.doel - totaal);
     // deadline = eerstvolgende nieuwjaar of zomer; niet gehaald? dan schuift hij door naar de volgende
     const nu = new Date(); nu.setHours(0,0,0,0);
-    const momenten = y => [[y,0,1,"nieuwjaar","🥂"],[y,5,21,"de zomer","☀️"]]
+    const momenten = y => [[y,0,1,"nieuwjaar",E("1f942")],[y,5,21,"de zomer",E("2600")]]
       .map(([j,m,d,n,e])=>({datum:new Date(j,m,d),naam:n,emoji:e}));
     const lijst = [...momenten(nu.getFullYear()),...momenten(nu.getFullYear()+1)];
     const vast = D.deadline ? lijst.find(x=>x.datum.getTime()===new Date(D.deadline+"T00:00").getTime() && x.datum>nu) : null;
     const dl = vast || lijst.find(x=>x.datum>nu);   // deadline verstreken zonder te halen? dan het volgende moment
-    document.getElementById("doelKicker").textContent = `Doel vóór ${dl.naam} ${dl.emoji}`;
+    document.getElementById("doelKicker").innerHTML = `Doel vóór ${dl.naam} ${dl.emoji}`;
     const dagenTot = Math.round((dl.datum-nu)/864e5);
     if (D.vorig && (Date.now()-new Date(D.vorig.gehaaldOp)) < 14*864e5)
-      document.getElementById("doelKicker").textContent = `🎉 Doel van ${fmt(D.vorig.doel)} gehaald! Nieuw doel`;
+      document.getElementById("doelKicker").innerHTML = `${E("1f389")} Doel van ${fmt(D.vorig.doel)} gehaald! Nieuw doel`;
     document.getElementById("doelTitel").innerHTML = `${fmt(D.doel)} volgers`;
     document.getElementById("doelPct").textContent = p1(Math.min(100, totaal/D.doel*100));
     const pd = v => `<b class="n">${Math.abs(v).toLocaleString("nl-NL",{maximumFractionDigits:1})}</b>` + (v>0?`<i class="pijl op">▲</i>`:v<0?`<i class="pijl neer">▼</i>`:"");
@@ -309,7 +311,7 @@ function bouw(S){
       svg.appendChild(c); segs.push(c); start += len;
     }
   } else {
-    document.getElementById("doelTitel").innerHTML = "Samen groeien 💪";
+    document.getElementById("doelTitel").innerHTML = `Samen groeien ${E("1f4aa")}`;
     document.getElementById("doelPct").textContent = "—";
     document.getElementById("doelTekst").innerHTML = "Het doel wordt gezet zodra alle kanalen gemeten zijn.";
   }
