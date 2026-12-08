@@ -241,6 +241,12 @@ async function haalData(){
   if (window.KW_STATS) return window.KW_STATS;                  // onversleuteld (lokaal testen)
   if (!window.KW_ENC) return {platforms:{}};
   localStorage.removeItem("kw-code");   // oude, blijvend onthouden code wissen
+  // tv-link (?tv): dit apparaat onthoudt de code blijvend. ?tv=uit vergeet hem weer.
+  const tvQ = new URLSearchParams(location.search).get("tv");
+  if (tvQ === "uit") localStorage.removeItem("kw-tv-code");
+  const tvLink = tvQ !== null && tvQ !== "uit";
+  const tvCode = localStorage.getItem("kw-tv-code");
+  if (tvCode) { try { const d = await ontsleutel(window.KW_ENC, tvCode); setTimeout(wakker, 500); return d; } catch(e) { localStorage.removeItem("kw-tv-code"); } }
   const bewaard = sessionStorage.getItem("kw-code");   // alleen binnen dit tabblad (voor het automatisch verversen)
   if (bewaard) { try { return await ontsleutel(window.KW_ENC, bewaard); } catch(e) { sessionStorage.removeItem("kw-code"); } }
   const slot = document.getElementById("slot"), inp = document.getElementById("codeIn"), fout = document.getElementById("codeFout");
@@ -249,7 +255,7 @@ async function haalData(){
     slot.addEventListener("submit", async e => {
       e.preventDefault(); fout.textContent = "";
       try { const d = await ontsleutel(window.KW_ENC, inp.value.trim());
-            sessionStorage.setItem("kw-code", inp.value.trim()); volScherm(); slot.classList.add("weg"); klaar(d); }
+            sessionStorage.setItem("kw-code", inp.value.trim()); if (tvLink) localStorage.setItem("kw-tv-code", inp.value.trim()); volScherm(); slot.classList.add("weg"); klaar(d); }
       catch(err) { fout.textContent = "Onjuiste code, probeer het opnieuw."; inp.select(); }
     });
   });
