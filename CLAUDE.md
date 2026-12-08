@@ -27,7 +27,7 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 7. Doel: "Doel vóór nieuwjaar/de zomer", doelgetal, blokjes (volgers nu, volgers te gaan, vandaag erbij, dagen tot),
    per app nieuwe volgers als dik zwart getal + groen ▲ / rood ▼, ring = totaal/doel per kanaal gekleurd,
    begint bovenaan en loopt tegen de klok in; leeg deel = dunne lichte lijn (geen stippels).
-- Stijl: Calibri, crème achtergrond op elke dia, echte Krachtwereld-logo (appel.svg + logo-tekst.png naast elkaar; logo.png is het oude logo en wordt niet meer gebruikt), officiële gekleurde app-logo's,
+- Stijl: Calibri, crème achtergrond op elke dia, echte Krachtwereld-logo (appel.svg + logo-tekst.png naast elkaar), officiële gekleurde app-logo's,
   LinkedIn donkerblauw #0B1F3A. Dia's duren 22-28 s. Rechtsonder "Bijgewerkt: <moment van laatste meting>".
 
 ## Cijfers (update-stats.ps1 + .github/workflows/update.yml)
@@ -62,7 +62,7 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 - ALLE getallen (kaarten, mega, chips, ring, legenda-%, topvideo, en getallen in koppen via class "cijf") gebruiken Montserrat 800
   (fonts/montserrat-800.woff2, OFL, "KW Cijfers"): de gebruiker vond de 2 van Carlito op groot formaat lelijk (inkeping linksonder).
   Geen tabular-nums (gaf rare gaten rond de 1) en geen negatieve letter-spacing.
-- Lettertype zit in de site zelf (fonts/carlito-*.woff2, Calibri-gelijk, OFL) zodat het op de tv identiek en scherp is. Overgang tussen dia's = groene veeg + wit vlak met groot logo (appel.svg, vectorversie van het echte appeltje uit logo.png) in het midden (#wipe, show()/wissel()); ?static slaat die over.
+- Lettertype zit in de site zelf (fonts/carlito-*.woff2, Calibri-gelijk, OFL) zodat het op de tv identiek en scherp is. Overgang tussen dia's = groene veeg + wit vlak met groot logo (appel.svg) in het midden (#wipe, show()/wissel()); ?static slaat die over.
 - Stand-by: wakker() vraagt een Screen Wake Lock aan + speelt een onzichtbare canvas-video (na 'Openen'/OK). Tv-instellingen (Eco/Automatisch uitschakelen) kan de site niet overrulen.
 - Tv-link: https://krachtwereldtracker-nl.github.io/?tv — na 1x code invullen onthoudt alleen dat apparaat de code (localStorage kw-tv-code), zodat de tv na aangaan vanzelf de dia's toont. ?tv=uit vergeet hem. Gewone link vraagt altijd de code.
 - Vóór elke SocialAPIs-call vraagt het script het echte tegoed op (GET https://api.socialapis.io/usage, gratis). Blijft er na de call minder over dan reserveCredits (config.json), dan wordt niet gemeten. Tegoed reset op de 7e van de maand (abonnementscyclus), niet op de 1e.
