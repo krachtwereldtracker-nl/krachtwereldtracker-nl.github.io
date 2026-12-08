@@ -129,6 +129,19 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
 .leg .nm b{font-weight:700}
 .leg .nm span{color:#8a8077;font-size:28px;margin-left:10px}
 .leg .pc{font-weight:700;font-size:40px}
+
+/* topvideo: filmpje in een telefoon, reacties zweven er in getekende wolkjes omheen */
+.vstage{position:relative;height:830px}
+.phone{position:absolute;left:50%;top:10px;width:372px;height:800px;margin-left:-186px;border-radius:46px;border:10px solid var(--zwart);overflow:hidden;background:var(--zwart);box-shadow:0 24px 60px rgba(59,54,49,.25);z-index:1}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.wolk{position:absolute;width:350px;min-height:220px;display:flex;align-items:center;justify-content:center;text-align:center;padding:58px 52px 50px;font-size:32px;font-weight:700;line-height:1.2;color:var(--zwart);z-index:3;will-change:transform}
+.wolk>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 12px 16px rgba(59,54,49,.2))}
+.wolk>svg path{fill:#fff;stroke:var(--zwart);stroke-width:5;stroke-linejoin:round}
+.wolk i{position:absolute;bottom:-22px;width:34px;height:34px;border-radius:50%;background:#fff;border:5px solid var(--zwart)}
+.wolk i+i{bottom:-58px;width:20px;height:20px;border-width:4px}
+.wolk.l i{right:70px}.wolk.l i+i{right:40px}
+.wolk.r i{left:70px}.wolk.r i+i{left:40px}
+.vstats{display:flex;gap:16px;margin-top:34px}
 </style>
 </head>
 <body>
@@ -146,6 +159,22 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
   <section class="slide" data-dur="22" data-platform="tiktok"></section>
   <section class="slide" data-dur="22" data-platform="facebook"></section>
   <section class="slide" data-dur="22" data-platform="linkedin"></section>
+
+  <!-- TOPVIDEO (een na laatste dia) -->
+  <section class="slide" data-dur="24" id="topvideo">
+    <div class="split">
+      <div>
+        <div class="kicker in d1" id="tvKicker"></div>
+        <h2 class="in d2" id="tvKop"></h2>
+        <div class="mega in d3" id="tvViews"></div>
+        <div class="sub in d3">weergaven</div>
+        <div class="vstats in d4" id="tvStats"></div>
+      </div>
+      <div class="vstage in d2" id="tvStage">
+        <div class="phone"><video id="tvVideo" muted loop playsinline preload="auto"></video></div>
+      </div>
+    </div>
+  </section>
 
   <!-- DOEL -->
   <section class="slide" data-dur="28">
@@ -195,6 +224,19 @@ const INSTELLING = {
     tiktok:   {naam:"TikTok",    handle:"@krachtwereld.nl", kleur:"#1d1d1c", kop:`Laat zien<br>wie we zijn ${E("1f680")}`},
     facebook: {naam:"Facebook",  handle:"/krachtwereld.nl", kleur:"#0866FF", kop:`Onze vaste<br>community ${E("1f91d")}`},
     linkedin: {naam:"LinkedIn",  handle:"krachtwereld.nl",  kleur:"#0B1F3A", kop:`Werkgevers &<br>zakelijk netwerk ${E("1f4bc")}`}
+  },
+  // topvideo-dia: cijfers handmatig ingevuld (echte cijfers van de post)
+  topvideo: {
+    platform: "instagram",
+    bestand: "video/topvideo.mp4",
+    kop: `Onze best<br>bekeken video ${E("1f3ac")}`,
+    weergaven: 22200,
+    likes: 196,
+    reacties: [
+      `Nu met karaokebandje aan en écht zingen!${E("1f60e")}`,
+      `Wat een kwaliteiten ${E("1f44f")}`,
+      `Haha heerlijke mensen ${E("1f602")}${E("2764")}`
+    ]
   }
 };
 /* ===================================================================== */
@@ -349,9 +391,50 @@ function bouw(S){
     document.getElementById("doelTekst").innerHTML = "Het doel wordt gezet zodra alle kanalen gemeten zijn.";
   }
 
+  bouwTopvideo();
+
   document.getElementById("stamp").textContent = S.bijgewerkt
     ? "Bijgewerkt: "+new Date(S.bijgewerkt).toLocaleString("nl-NL",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})
     : "Nog geen gegevens opgehaald";
+}
+
+/* ---------- topvideo ---------- */
+const WOLK = `<svg viewBox="0 0 200 120" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M40 100 C14 101 4 80 18 66 C4 50 20 27 43 34 C45 13 73 5 89 20 C101 3 133 6 139 26 C162 15 190 31 181 53 C199 63 193 93 168 96 C162 113 131 117 119 103 C107 117 72 117 63 103 C55 111 43 109 40 100 Z"/></svg><i></i><i></i>`;
+// plekken rond de telefoon (l = staart wijst naar rechts, r = naar links)
+const WOLKPLEK = [["l","left:-60px;top:30px"],["r","right:-110px;top:250px"],["l","left:-50px;top:520px"],["r","right:-100px;top:600px"]];
+function bouwTopvideo(){
+  const T = INSTELLING.topvideo, p = INSTELLING.platforms[T.platform];
+  document.getElementById("tvKicker").innerHTML = `<span class="brand">${ICON[T.platform]()}</span>Topvideo op ${p.naam}`;
+  document.getElementById("tvKop").innerHTML = T.kop;
+  document.getElementById("tvViews").innerHTML = N(T.weergaven);
+  document.getElementById("tvStats").innerHTML = has(T.likes)
+    ? `<div class="chip"><b>${fmt(T.likes)} ${E("2764")}</b><span>likes</span></div>` : "";
+  const st = document.getElementById("tvStage"), v = document.getElementById("tvVideo");
+  v.src = T.bestand; v.muted = true;
+  T.reacties.slice(0, WOLKPLEK.length).forEach((tekst, i) => {
+    const w = document.createElement("div");
+    w.className = "wolk " + WOLKPLEK[i][0]; w.style.cssText = WOLKPLEK[i][1]; w._fase = i * 2.1;
+    w.innerHTML = WOLK + `<span>${tekst}</span>`;
+    st.appendChild(w);
+  });
+}
+// wolkjes laten zweven (met script, zodat het overal werkt)
+(function zweef(t){
+  if (!new URLSearchParams(location.search).has("static")) {
+    const s = t / 1000;
+    document.querySelectorAll(".wolk").forEach(w => {
+      const f = w._fase || 0;
+      const x = Math.sin(s*.42+f)*34 + Math.sin(s*.19+f*2)*12, y = Math.cos(s*.35+f)*26 + Math.sin(s*.63+f)*8, r = Math.sin(s*.3+f)*2.2;
+      w.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(2)}deg)`;
+    });
+  }
+  requestAnimationFrame(zweef);
+})(performance.now());
+function speelVideo(s){
+  document.querySelectorAll(".slide video").forEach(v => { if (!s.contains(v)) v.pause(); });
+  const v = s.querySelector("video"); if (!v) return;
+  try { v.currentTime = 0; } catch(e) {}
+  const p = v.play(); if (p && p.catch) p.catch(()=>{});
 }
 
 function countUp(el){
@@ -383,6 +466,7 @@ function wissel(i){
   s.classList.add("active","zoom");
   [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===cur));
   s.querySelectorAll("[data-n]").forEach(el=>countUp(el));
+  speelVideo(s);
   const vul=()=>segs.forEach(c=>{c.style.transition=""; c.style.strokeDasharray=`${c.dataset.len} ${C}`;});
   if(new URLSearchParams(location.search).has("static")) vul(); else setTimeout(vul,300);
   const dur=(+s.dataset.dur||10)*1000;

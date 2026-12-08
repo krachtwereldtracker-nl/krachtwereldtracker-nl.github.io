@@ -19,7 +19,12 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 2-5. Per kanaal: kop, groot volgersaantal, kaart met logo + handle + "Like en deel onze posts" + Krachtwereld-appeltje (appel.png).
    Koppen: Instagram "Elke dag in beeld 📸", TikTok "Laat zien wie we zijn 🚀", Facebook "Onze vaste community 🤝",
    LinkedIn "Werkgevers & zakelijk netwerk 💼". Geen "volg ons" (personeel volgt al).
-6. Doel: "Doel vóór nieuwjaar/de zomer", doelgetal, blokjes (volgers nu, volgers te gaan, vandaag erbij, dagen tot),
+6. Topvideo (een na laatste dia, id="topvideo"): "Onze best bekeken video 🎬", groot aantal weergaven + blokje likes,
+   rechts het filmpje (video/topvideo.mp4, zonder geluid, 540 breed, begint opnieuw als de dia start) in een telefoonframe
+   met de topreacties in getekende wolkjes die eromheen zweven (via script, niet CSS). Alles staat in INSTELLING.topvideo
+   in index.html (handmatig, echte cijfers van de gebruiker). Nieuwe video: .mov/.mp4 omzetten met ffmpeg
+   (-an -vf scale=540:-2,fps=30 -c:v libx264 -crf 28 -movflags +faststart). Emoji in reacties via E("code").
+7. Doel: "Doel vóór nieuwjaar/de zomer", doelgetal, blokjes (volgers nu, volgers te gaan, vandaag erbij, dagen tot),
    per app nieuwe volgers als dik zwart getal + groen ▲ / rood ▼, ring = totaal/doel per kanaal gekleurd,
    begint bovenaan en loopt tegen de klok in; leeg deel = dunne lichte lijn (geen stippels).
 - Stijl: Calibri, crème achtergrond op elke dia, echte Krachtwereld-logo's (logo.png), officiële gekleurde app-logo's,
