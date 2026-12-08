@@ -192,6 +192,13 @@ if($sa){   # zonder sleutel: geen nieuwe metingen, wel de laatst bekende waarde 
     $pk = "_poging_$p"; $vd = $now.ToString('yyyy-MM-dd')
     if(-not $state[$pk] -or $state[$pk].d -ne $vd){ $state[$pk] = [pscustomobject]@{ d=$vd; n=0; stop=$false } }
     if($due -and ($state[$pk].stop -or $state[$pk].n -ge 2)){ $due = $false }
+    # echt tegoed opvragen (gratis): nooit aanroepen als daarna minder dan de reserve overblijft
+    if($due -and $sa.apiKey){
+      try{ $u = Invoke-RestMethod 'https://api.socialapis.io/usage' -Headers @{ 'x-api-token' = $sa.apiKey } -TimeoutSec 30
+           $reserve = if($null -ne $sa.reserveCredits){ [int]$sa.reserveCredits } else { 14 }
+           if(([int]$u.creditsRemaining - $kosten) -lt $reserve){ Write-Log "SocialAPIs $($p): tegoed $($u.creditsRemaining), reserve $reserve - overgeslagen"; $due = $false } }
+      catch { Write-Log "SocialAPIs $($p): tegoed niet op te vragen - overgeslagen"; $due = $false }
+    }
     if($due -and $sa.apiKey){
       $state[$pk].n++
       $state['_credits'].verbruikt += $kosten   # vooraf tellen (ook bij fouten): de teller is nooit lager dan het echte verbruik
