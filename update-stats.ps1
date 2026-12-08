@@ -182,19 +182,25 @@ if($sa){   # zonder sleutel: geen nieuwe metingen, wel de laatst bekende waarde 
     $p = $x.p
     if(-not $x.aan -or $res[$p].gekoppeld){ continue }   # officiele koppeling heeft voorrang
     $st = $state[$p]
-    # Instagram + Facebook via SocialAPIs: 1x per dag na 08:00 (gratis tegoed = 200 credits per kalendermaand)
+    # Instagram + Facebook via SocialAPIs: 1x per dag vanaf 07:25 (gratis tegoed = 200 credits per kalendermaand; 6 per dag = max 186)
     $due = (-not $st) -or ((([datetime]$st.t).Date -lt $now.Date) -and ($now.Hour -ge 8 -or ($now.Hour -eq 7 -and $now.Minute -ge 25)))
     $kosten = if($p -eq 'facebook' -and $sa.facebookExact){ 5 } else { 1 }
     $maand = $now.ToString('yyyy-MM'); if(-not $state['_credits'] -or $state['_credits'].maand -ne $maand){ $state['_credits'] = [pscustomobject]@{ maand=$maand; verbruikt=0 } }
     $max = if($sa.maxCreditsPerMaand){ [int]$sa.maxCreditsPerMaand } else { 190 }
     if($due -and $sa.apiKey -and ($state['_credits'].verbruikt + $kosten) -gt $max){ Write-Log "SocialAPIs $($p): maandlimiet van $max credits bereikt, overgeslagen"; $due = $false }
+    # max. 3 pogingen per dag; na een antwoord zonder volgersaantal (wel betaald) niet meer opnieuw die dag
+    $pk = "_poging_$p"; $vd = $now.ToString('yyyy-MM-dd')
+    if(-not $state[$pk] -or $state[$pk].d -ne $vd){ $state[$pk] = [pscustomobject]@{ d=$vd; n=0; stop=$false } }
+    if($due -and ($state[$pk].stop -or $state[$pk].n -ge 3)){ $due = $false }
     if($due -and $sa.apiKey){
-      $state['_credits'].verbruikt += $kosten
+      $state[$pk].n++
       try{
         $r = Invoke-RestMethod $x.url -Headers @{ 'x-api-token' = $sa.apiKey } -TimeoutSec 90
+        $state['_credits'].verbruikt += $kosten   # alleen een geslaagd antwoord kost credits (fouten niet)
         $v = Find-Followers $r 0
         if($null -ne $v){ $state[$p] = [pscustomobject]@{ t=$now.ToString('s'); v=$v } }
         else {
+          $state[$pk].stop = $true
           Save-Json $r (Join-Path $dir "socialapis-antwoord-$p.json")
           Write-Log "SocialAPIs $($p): geen volgersaantal gevonden in antwoord (opgeslagen voor controle)"
         }
