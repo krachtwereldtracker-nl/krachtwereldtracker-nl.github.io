@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teamruimte</title>
 <style>
 /* ============ HUISSTIJL krachtwereld.nl ============ */
@@ -12,7 +13,7 @@
   --beige:#cbbcae; --zand:#e4dbd2; --creme:#f4efea; --wit:#ffffff;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;background:#000;overflow:hidden}
+html,body{width:100%;height:100%;background:var(--creme);overflow:hidden}
 body{font-family:Calibri,Carlito,"Segoe UI",sans-serif;color:var(--zwart)}
 body.loopt{cursor:none}
 
@@ -219,7 +220,7 @@ async function haalData(){
     slot.addEventListener("submit", async e => {
       e.preventDefault(); fout.textContent = "";
       try { const d = await ontsleutel(window.KW_ENC, inp.value.trim());
-            sessionStorage.setItem("kw-code", inp.value.trim()); slot.classList.add("weg"); klaar(d); }
+            sessionStorage.setItem("kw-code", inp.value.trim()); volScherm(); slot.classList.add("weg"); klaar(d); }
       catch(err) { fout.textContent = "Onjuiste code, probeer het opnieuw."; inp.select(); }
     });
   });
@@ -343,10 +344,14 @@ function show(i){
   bar.style.transition=`width ${dur}ms linear`; bar.style.width="100%";
   clearTimeout(timer); timer=setTimeout(()=>show(cur+1),dur);
 }
+// volledig scherm (ook voor de browser van een Samsung/smart-tv)
+function volScherm(){ const d=document.documentElement; try{ (d.requestFullscreen||d.webkitRequestFullscreen||d.webkitRequestFullScreen||function(){}).call(d); }catch(e){} setTimeout(fit,300); }
+addEventListener("click",()=>{ if(!document.fullscreenElement && !document.webkitFullscreenElement && document.getElementById("slot").classList.contains("weg")) volScherm(); });
+document.addEventListener("fullscreenchange",fit); document.addEventListener("webkitfullscreenchange",fit);
 addEventListener("keydown",e=>{
   if(document.activeElement && document.activeElement.id==="codeIn") return;
   if(e.key==="ArrowRight")show(cur+1); if(e.key==="ArrowLeft")show(cur-1);
-  if(e.key.toLowerCase()==="f")document.documentElement.requestFullscreen?.();
+  if(e.key.toLowerCase()==="f" || e.key==="Enter")volScherm();   // F, of OK op de tv-afstandsbediening
 });
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);
   stage.style.transform=`translate(-50%,-50%) scale(${s})`;}
