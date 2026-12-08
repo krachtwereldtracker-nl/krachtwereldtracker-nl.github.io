@@ -34,11 +34,19 @@ body.loopt{cursor:none}
 #wipe{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
 #wipe i{position:absolute;top:-60px;bottom:-60px;left:-300px;width:2520px;transform:translateX(-2900px) skewX(-14deg);will-change:transform}
 #wipe .w2{background:var(--groen-donker)}
-#wipe .w1{background:var(--groen);display:flex;align-items:center;justify-content:center}
-#wipe .w1 img{height:150px;transform:skewX(14deg);filter:brightness(0) invert(1);opacity:.95}
-#wipe.gaat .w2{animation:veeg 1.25s cubic-bezier(.77,0,.18,1) both}
-#wipe.gaat .w1{animation:veeg 1.25s cubic-bezier(.77,0,.18,1) .09s both}
-@keyframes veeg{from{transform:translateX(-2900px) skewX(-14deg)}to{transform:translateX(2900px) skewX(-14deg)}}
+#wipe .w1{background:var(--groen)}
+#wipe .w0{background:#fff;box-shadow:-30px 0 60px rgba(0,0,0,.08)}
+#wipe .merk{position:absolute;left:50%;top:50%;height:330px;transform:translate(-50%,-50%) scale(.75);opacity:0;will-change:transform,opacity}
+#wipe.gaat .w2{animation:veeg 2.2s cubic-bezier(.77,0,.18,1) both}
+#wipe.gaat .w1{animation:veeg 2.2s cubic-bezier(.77,0,.18,1) .08s both}
+#wipe.gaat .w0{animation:veeg 2.2s cubic-bezier(.77,0,.18,1) .16s both}
+#wipe.gaat .merk{animation:merk 2.2s linear both}
+@keyframes veeg{0%{transform:translateX(-2900px) skewX(-14deg)}30%{transform:translateX(0) skewX(-14deg)}62%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(2900px) skewX(-14deg)}}
+@keyframes merk{0%,33%{opacity:0;transform:translate(-50%,-50%) scale(.72)}
+  43%{opacity:1;transform:translate(-50%,-50%) scale(1.02);animation-timing-function:ease-out}
+  48%{transform:translate(-50%,-50%) scale(1)}
+  64%{opacity:1;transform:translate(-50%,-50%) scale(1.02)}
+  74%,100%{opacity:0;transform:translate(-50%,-50%) scale(1.12)}}
 
 .slide .in{opacity:0;transform:translateY(40px)}
 .slide.active .in{animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
@@ -161,7 +169,7 @@ h2{font-size:88px;line-height:1.02;font-weight:700;margin-top:18px;letter-spacin
   <div class="dots" id="dots"></div>
   <div class="stamp" id="stamp"></div>
   <div id="progress"></div>
-  <div id="wipe"><i class="w2"></i><i class="w1"><img src="appel.png" alt=""></i></div>
+  <div id="wipe"><i class="w2"></i><i class="w1"></i><i class="w0"></i><img class="merk" src="appel-groot.png" alt=""></div>
 
   <!-- CODESCHERM -->
   <form id="slot" class="weg" autocomplete="off">
@@ -355,8 +363,8 @@ function show(i){
   // eerste dia en testmodus direct; daarna met de groene veeg
   if(cur>=0 && !new URLSearchParams(location.search).has("static")){
     clearTimeout(timer); wipe.classList.remove("gaat"); void wipe.offsetWidth; wipe.classList.add("gaat");
-    timer=setTimeout(()=>{ stage.classList.add("veeg"); wissel(i); void stage.offsetWidth; stage.classList.remove("veeg"); },680);
-    setTimeout(()=>wipe.classList.remove("gaat"),1450);
+    timer=setTimeout(()=>{ stage.classList.add("veeg"); wissel(i); void stage.offsetWidth; stage.classList.remove("veeg"); },1560);   // wissel onder het witte vlak, vlak voor het onthullen
+    setTimeout(()=>wipe.classList.remove("gaat"),2500);
     return;
   }
   wissel(i);
