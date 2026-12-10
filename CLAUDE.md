@@ -16,7 +16,8 @@ Een automatisch doorlopende slideshow (1920x1080) voor het tv-scherm in de kanti
 
 ## Dia's (index.html)
 1. Overzicht: "Samen X volgers sterk 💪" + 4 kaarten (Instagram, TikTok, Facebook, LinkedIn), maand/jaar automatisch.
-2-5. Per kanaal: kop, groot volgersaantal, kaart met logo + handle + "Like en deel onze posts" + Krachtwereld-appeltje (appel.svg).
+2-5. Per kanaal: kop, groot volgersaantal, kaart met klein logo + handle, grote QR-code naar de pagina (url in INSTELLING.platforms,
+   gemaakt door qrcode.js (MIT, lokaal, via QR(url))), "Scan mij met je telefoon" + "Like en deel onze posts" + Krachtwereld-appeltje (appel.svg).
    Koppen: Instagram "Elke dag in beeld 📸", TikTok "Laat zien wie we zijn 🚀", Facebook "Onze vaste community 🤝",
    LinkedIn "Werkgevers & zakelijk netwerk 💼". Geen "volg ons" (personeel volgt al).
 6. Topvideo (een na laatste dia, id="topvideo"): "Onze best bekeken video 🎬", groot aantal weergaven + blokje likes,
